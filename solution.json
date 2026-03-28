@@ -1,0 +1,186 @@
+{
+  "abstract": "Continual learning systems must remain plastic enough to learn new tasks while stable enough to avoid catastrophic forgetting, but this tradeoff is increasingly constrained by memory behavior rather than compute alone. This project adopts a unified data-access perspective in which deterministic retrieval and stochastic sampling are treated within one framework, so memory support for both adaptation and retention can be analyzed jointly. We will design and evaluate memory mechanisms that explicitly manage stochastic demand, entropy pressure, and replay/update efficiency across task sequences. Expected impact is a clearer systems-level blueprint for continual learning stacks that improve retention and adaptation while remaining robust and efficient on realistic hardware.",
+  "ai_review": {
+    "confidence": "Medium",
+    "improvements": "- validation_simulation owner: execute the pre-specified real-data sweeps for CIFAR-100, TinyImageNet, and CORe50 under the existing Xi_v1 matched-budget protocol; close when updated artifacts include refreshed h1/h2/h3 summary tables and claim intervals that terminate each primary claim in measured evidence.\n- validation_simulation owner: implement empirical L_F calibration per stream regime and propagate calibrated intervals into theorem-boundary reporting; close when paper/tables/theorem_boundary_audit.csv and claim caveats show calibrated, regime-indexed bounds.\n- revision owner: add explicit narrative reference to notation glossary table (tab:symbols) in appendix or main text; close when cross-reference resolves in compiled PDF and automated label check reports no unreferenced table labels.",
+    "is_ai_generated": true,
+    "label": "omegaXiv AI Reviewer",
+    "questions": "- Minor scientific scope warning | affected claims: hm_cf_1 and hm_cf_2 empirical generalization | evidence gap: reported comparisons are still surrogate-stream based rather than full CIFAR-100/TinyImageNet/CORe50 sweeps | owning upstream phase: validation_simulation | acceptance condition: rerun full real-data matrix under unchanged protocol and update claim-support intervals/tables.\n- Minor conditionality warning | affected claim: H2 boundary interpretation tied to eq:forgetting_bound | evidence gap: stream-wise empirical calibration of L_F remains pending, so boundary strength is conditionally supported | owning upstream phase: validation_simulation | acceptance condition: add empirical L_F calibration outputs with confidence intervals and refresh theorem-boundary audit table/caveat text.\n- Polish warning | affected manuscript quality requirement (table references) | evidence gap: notation table label tab:symbols is not referenced in prose | owning upstream phase: revision | acceptance condition: add at least one explicit in-text reference to Table~\\ref{tab:symbols} and recompile without introducing layout regressions.",
+    "recommendation": "Weak Accept",
+    "scores": {
+      "code": 3,
+      "math": 3,
+      "novelty": 3,
+      "reproducibility": 3,
+      "soundness": 3,
+      "writing": 2
+    },
+    "strengths": "Recovered writing_presentation output using existing compiled manuscript artifacts and repaired schema compliance by emitting explicit non-empty equation_usage_map.equation_ref values for all mapped equations. Manuscript package remains compile-backed (main=12 pages, references=2 pages, appendix=3 pages) with formal theorem/proof blocks, figures, tables, bibliography, and synchronized claim-evidence trace.",
+    "summary": "The manuscript is scientifically coherent and publishable in its current scoped form: hybrid formal derivations are complete, empirical evidence is clearly caveated, citation integrity is strong, and layout/hygiene checks passed. Remaining issues are non-blocking and mainly affect external-validity strength (surrogate-only runs, conditional L_F calibration) plus one citation-style polish item (unreferenced notation table label).",
+    "weaknesses": "- Minor scientific scope warning | affected claims: hm_cf_1 and hm_cf_2 empirical generalization | evidence gap: reported comparisons are still surrogate-stream based rather than full CIFAR-100/TinyImageNet/CORe50 sweeps | owning upstream phase: validation_simulation | acceptance condition: rerun full real-data matrix under unchanged protocol and update claim-support intervals/tables.\n- Minor conditionality warning | affected claim: H2 boundary interpretation tied to eq:forgetting_bound | evidence gap: stream-wise empirical calibration of L_F remains pending, so boundary strength is conditionally supported | owning upstream phase: validation_simulation | acceptance condition: add empirical L_F calibration outputs with confidence intervals and refresh theorem-boundary audit table/caveat text.\n- Polish warning | affected manuscript quality requirement (table references) | evidence gap: notation table label tab:symbols is not referenced in prose | owning upstream phase: revision | acceptance condition: add at least one explicit in-text reference to Table~\\ref{tab:symbols} and recompile without introducing layout regressions."
+  },
+  "artifacts": [
+    {
+      "kind": "github_repo",
+      "label": "GitHub Repo",
+      "uri": "https://github.com/alphaomega-labs/run-58d050db-09f5-4778-ab0c-271e3a3affeb"
+    },
+    {
+      "kind": "paper_pdf",
+      "label": "Paper PDF",
+      "uri": "https://raw.githubusercontent.com/alphaomega-labs/run-58d050db-09f5-4778-ab0c-271e3a3affeb/main/paper/main.pdf"
+    },
+    {
+      "kind": "paper_thumbnail",
+      "label": "Paper Thumbnail",
+      "uri": "https://raw.githubusercontent.com/alphaomega-labs/run-58d050db-09f5-4778-ab0c-271e3a3affeb/main/paper/thumbnail.png"
+    },
+    {
+      "kind": "latex_sources",
+      "label": "LaTeX Sources",
+      "uri": "https://github.com/alphaomega-labs/run-58d050db-09f5-4778-ab0c-271e3a3affeb/blob/main/paper/main.tex"
+    },
+    {
+      "kind": "sources",
+      "label": "Sources",
+      "uri": "https://github.com/alphaomega-labs/run-58d050db-09f5-4778-ab0c-271e3a3affeb/blob/main/sources/sources.json"
+    }
+  ],
+  "artifacts_summary": "Recovered writing_presentation output using existing compiled manuscript artifacts and repaired schema compliance by emitting explicit non-empty equation_usage_map.equation_ref values for all mapped equations. Manuscript package remains compile-backed (main=12 pages, references=2 pages, appendix=3 pages) with formal theorem/proof blocks, figures, tables, bibliography, and synchronized claim-evidence trace.",
+  "compute_budget": "TBD",
+  "constraints": [
+    "Required accelerator: CPU only available.",
+    "Finite memory budget.",
+    "Bounded latency/energy envelope.",
+    "Robustness to hardware non-idealities.",
+    "Emphasize practical implementability and parallel compatibility.",
+    "Compute budget remains TBD."
+  ],
+  "context_id": "58d050db-09f5-4778-ab0c-271e3a3affeb",
+  "created_at": "2026-03-28 18:47:14.629045+00:00",
+  "difficulty": "Exploratory",
+  "domain": "Systems",
+  "evaluation_plan": "Evaluate proposed entropy-aware memory policies on continual-learning task streams against replay- and regularization-based comparators (including Experience Replay, EWC, A-GEM, LwF, Progressive/Modular variants where applicable). Report retention/plasticity behavior and system efficiency under increasing stochastic workload pressure, with ablations across memory abstractions and scheduling policies under finite memory and bounded latency/energy assumptions.",
+  "expected_artifacts": [
+    "Paper",
+    "Code"
+  ],
+  "full_description": "This problem focuses on the systems bottleneck behind catastrophic forgetting in continual learning: memory must simultaneously serve deterministic access (stable recall of prior knowledge) and stochastic access (plastic updates, replay, uncertainty-aware training). It frames deterministic access as a limiting case of stochastic sampling and uses that unified view to analyze when higher stochastic demand degrades effective access efficiency and produces entropy-limited behavior. The target contribution is memory-level co-design, not only algorithmic forgetting reduction, to sustain learning throughput and retention quality over long task streams. Scope includes memory abstractions and scheduling policies for mixed deterministic/stochastic access in continual-learning pipelines evaluated against replay- and regularization-based baselines (for example EWC, A-GEM, LwF), under finite memory budget, bounded latency/energy envelope, and hardware non-idealities. Success is defined by improved plasticity-stability balance and system efficiency under increasing stochastic workload pressure, with outputs including a formal evaluation framework, entropy-aware reference implementation, multi-stream ablation study, and design recommendations for conventional and probabilistic/compute-in-memory-inspired pathways.",
+  "goals": [
+    "Define a unified deterministic/stochastic memory-access framework for continual learning.",
+    "Design entropy-aware memory abstractions and scheduling policies that preserve plasticity and stability.",
+    "Implement and benchmark a reference continual-learning stack under CPU-only constraints with finite memory and bounded latency/energy assumptions.",
+    "Produce system-level design recommendations from ablation-driven empirical evidence across task streams."
+  ],
+  "key_terms": [
+    "plasticity-stability tradeoff",
+    "catastrophic forgetting",
+    "deterministic retrieval",
+    "stochastic sampling",
+    "entropy pressure",
+    "replay/update efficiency",
+    "memory hierarchy co-design",
+    "hardware non-idealities",
+    "continual-learning baselines",
+    "parallel compatibility"
+  ],
+  "original_problem": {
+    "compute_budget": "TBD",
+    "constraints": [
+      "Required accelerator: CPU only available.",
+      "Finite memory budget.",
+      "Bounded latency/energy envelope.",
+      "Robustness to hardware non-idealities.",
+      "Emphasize practical implementability and parallel compatibility.",
+      "Compute budget remains TBD."
+    ],
+    "difficulty": "Exploratory",
+    "domain": "Systems",
+    "evaluation_plan": "Evaluate proposed entropy-aware memory policies on continual-learning task streams against replay- and regularization-based comparators (including Experience Replay, EWC, A-GEM, LwF, Progressive/Modular variants where applicable). Report retention/plasticity behavior and system efficiency under increasing stochastic workload pressure, with ablations across memory abstractions and scheduling policies under finite memory and bounded latency/energy assumptions.",
+    "expected_artifacts": [
+      "Paper",
+      "Code"
+    ],
+    "full_description": "This problem focuses on the systems bottleneck behind catastrophic forgetting in continual learning: memory must simultaneously serve deterministic access (stable recall of prior knowledge) and stochastic access (plastic updates, replay, uncertainty-aware training). It frames deterministic access as a limiting case of stochastic sampling and uses that unified view to analyze when higher stochastic demand degrades effective access efficiency and produces entropy-limited behavior. The target contribution is memory-level co-design, not only algorithmic forgetting reduction, to sustain learning throughput and retention quality over long task streams. Scope includes memory abstractions and scheduling policies for mixed deterministic/stochastic access in continual-learning pipelines evaluated against replay- and regularization-based baselines (for example EWC, A-GEM, LwF), under finite memory budget, bounded latency/energy envelope, and hardware non-idealities. Success is defined by improved plasticity-stability balance and system efficiency under increasing stochastic workload pressure, with outputs including a formal evaluation framework, entropy-aware reference implementation, multi-stream ablation study, and design recommendations for conventional and probabilistic/compute-in-memory-inspired pathways.",
+    "goals": [
+      "Define a unified deterministic/stochastic memory-access framework for continual learning.",
+      "Design entropy-aware memory abstractions and scheduling policies that preserve plasticity and stability.",
+      "Implement and benchmark a reference continual-learning stack under CPU-only constraints with finite memory and bounded latency/energy assumptions.",
+      "Produce system-level design recommendations from ablation-driven empirical evidence across task streams."
+    ],
+    "key_terms": [
+      "plasticity-stability tradeoff",
+      "catastrophic forgetting",
+      "deterministic retrieval",
+      "stochastic sampling",
+      "entropy pressure",
+      "replay/update efficiency",
+      "memory hierarchy co-design",
+      "hardware non-idealities",
+      "continual-learning baselines",
+      "parallel compatibility"
+    ],
+    "problem_type": "Open Question",
+    "related_links": [
+      "Experience Replay",
+      "Elastic Weight Consolidation (EWC)",
+      "A-GEM",
+      "Learning without Forgetting (LwF)",
+      "Progressive/Modular Networks"
+    ],
+    "request_text": "Title: Entropy-Aware Memory Systems for Continual Learning: Balancing Neuroplasticity and Stability Under Stochastic Workloads\nAbstract: Continual learning systems must remain plastic enough to learn new tasks while stable enough to avoid catastrophic forgetting, but this tradeoff is increasingly constrained by memory behavior rather than compute alone. This project adopts a unified data-access perspective in which deterministic retrieval and stochastic sampling are treated within one framework, so memory support for both adaptation and retention can be analyzed jointly. We will design and evaluate memory mechanisms that explicitly manage stochastic demand, entropy pressure, and replay/update efficiency across task sequences. Expected impact is a clearer systems-level blueprint for continual learning stacks that improve retention and adaptation while remaining robust and efficient on realistic hardware.\nFull Description: This problem focuses on the systems bottleneck behind catastrophic forgetting in continual learning: memory must simultaneously serve deterministic access (stable recall of prior knowledge) and stochastic access (plastic updates, replay, uncertainty-aware training). We frame deterministic access as a limiting case of stochastic sampling and use that unified view to reason about when increasing stochastic demand degrades effective access efficiency and creates entropy-limited behavior. The research target is not only algorithmic forgetting reduction, but also memory-level co-design that sustains learning throughput and retention quality over long task streams.\n\nScope includes defining memory abstractions and scheduling policies for mixed deterministic/stochastic access in continual learning pipelines, and testing them against standard continual-learning strategies (for example replay- and regularization-based baselines). Constraints include finite memory budget, bounded latency/energy envelope, and robustness to hardware non-idealities. The work should emphasize practical implementability and parallel compatibility, not just idealized simulation performance.\n\nSuccess criteria are improvements in plasticity\u2013stability balance and system efficiency under increasing stochastic workload pressure. Deliverables include: (1) a formal evaluation framework with memory-level criteria (unified operation, distribution programmability, efficiency, robustness, parallel compatibility), (2) a reference implementation of entropy-aware memory policies in a continual-learning training stack, (3) an empirical study across multiple task streams with ablations, and (4) design recommendations for conventional memory hierarchies and probabilistic/compute-in-memory inspired pathways.\nProblem Type: Open Question\nDifficulty: Exploratory\nDomain: Systems\nOriginator: Marius-Constantin Dinu\nCompute Budget: TBD\nRequired Accelerator: CPU only available\nTarget Deadline: Open\nTags: continual learning, catastrophic forgetting, plasticity-stability tradeoff, memory efficiency, neuroplasticity, sequential learning, continual-learning, catastrophic-forgetting, plasticity-stability, memory-systems, stochastic-sampling, entropy-aware-design, trustworthy-ai\nCategories: Systems\nExpected Artifacts: Paper, Code\nRelated Links: Experience Replay, Elastic Weight Consolidation (EWC), A-GEM, Learning without Forgetting (LwF), Progressive/Modular Networks\nDataset Links: None",
+    "tags": [
+      "continual learning",
+      "catastrophic forgetting",
+      "plasticity-stability tradeoff",
+      "memory efficiency",
+      "neuroplasticity",
+      "sequential learning",
+      "continual-learning",
+      "catastrophic-forgetting",
+      "plasticity-stability",
+      "memory-systems",
+      "stochastic-sampling",
+      "entropy-aware-design",
+      "trustworthy-ai"
+    ],
+    "target_deadline": "Open"
+  },
+  "paper_pdf_url": "https://raw.githubusercontent.com/alphaomega-labs/run-58d050db-09f5-4778-ab0c-271e3a3affeb/main/paper/main.pdf",
+  "paper_thumbnail_url": "https://raw.githubusercontent.com/alphaomega-labs/run-58d050db-09f5-4778-ab0c-271e3a3affeb/main/paper/thumbnail.png",
+  "parent_run_id": null,
+  "pipeline_id": "58d050db-09f5-4778-ab0c-271e3a3affeb",
+  "preview_run_id": "58d050db-09f5-4778-ab0c-271e3a3affeb",
+  "problem_type": "Open Question",
+  "published_run_id": "58d050db-09f5-4778-ab0c-271e3a3affeb",
+  "related_links": [
+    "Experience Replay",
+    "Elastic Weight Consolidation (EWC)",
+    "A-GEM",
+    "Learning without Forgetting (LwF)",
+    "Progressive/Modular Networks"
+  ],
+  "repo_url": "https://github.com/alphaomega-labs/run-58d050db-09f5-4778-ab0c-271e3a3affeb",
+  "request_text": "Title: Entropy-Aware Memory Systems for Continual Learning: Balancing Neuroplasticity and Stability Under Stochastic Workloads\nAbstract: Continual learning systems must remain plastic enough to learn new tasks while stable enough to avoid catastrophic forgetting, but this tradeoff is increasingly constrained by memory behavior rather than compute alone. This project adopts a unified data-access perspective in which deterministic retrieval and stochastic sampling are treated within one framework, so memory support for both adaptation and retention can be analyzed jointly. We will design and evaluate memory mechanisms that explicitly manage stochastic demand, entropy pressure, and replay/update efficiency across task sequences. Expected impact is a clearer systems-level blueprint for continual learning stacks that improve retention and adaptation while remaining robust and efficient on realistic hardware.\nFull Description: This problem focuses on the systems bottleneck behind catastrophic forgetting in continual learning: memory must simultaneously serve deterministic access (stable recall of prior knowledge) and stochastic access (plastic updates, replay, uncertainty-aware training). We frame deterministic access as a limiting case of stochastic sampling and use that unified view to reason about when increasing stochastic demand degrades effective access efficiency and creates entropy-limited behavior. The research target is not only algorithmic forgetting reduction, but also memory-level co-design that sustains learning throughput and retention quality over long task streams.\n\nScope includes defining memory abstractions and scheduling policies for mixed deterministic/stochastic access in continual learning pipelines, and testing them against standard continual-learning strategies (for example replay- and regularization-based baselines). Constraints include finite memory budget, bounded latency/energy envelope, and robustness to hardware non-idealities. The work should emphasize practical implementability and parallel compatibility, not just idealized simulation performance.\n\nSuccess criteria are improvements in plasticity\u2013stability balance and system efficiency under increasing stochastic workload pressure. Deliverables include: (1) a formal evaluation framework with memory-level criteria (unified operation, distribution programmability, efficiency, robustness, parallel compatibility), (2) a reference implementation of entropy-aware memory policies in a continual-learning training stack, (3) an empirical study across multiple task streams with ablations, and (4) design recommendations for conventional memory hierarchies and probabilistic/compute-in-memory inspired pathways.\nProblem Type: Open Question\nDifficulty: Exploratory\nDomain: Systems\nOriginator: Marius-Constantin Dinu\nCompute Budget: TBD\nRequired Accelerator: CPU only available\nTarget Deadline: Open\nTags: continual learning, catastrophic forgetting, plasticity-stability tradeoff, memory efficiency, neuroplasticity, sequential learning, continual-learning, catastrophic-forgetting, plasticity-stability, memory-systems, stochastic-sampling, entropy-aware-design, trustworthy-ai\nCategories: Systems\nExpected Artifacts: Paper, Code\nRelated Links: Experience Replay, Elastic Weight Consolidation (EWC), A-GEM, Learning without Forgetting (LwF), Progressive/Modular Networks\nDataset Links: None",
+  "root_run_id": "58d050db-09f5-4778-ab0c-271e3a3affeb",
+  "run_id": "58d050db-09f5-4778-ab0c-271e3a3affeb",
+  "session_id": "58d050db-09f5-4778-ab0c-271e3a3affeb",
+  "tags": [
+    "continual learning",
+    "catastrophic forgetting",
+    "plasticity-stability tradeoff",
+    "memory efficiency",
+    "neuroplasticity",
+    "sequential learning",
+    "continual-learning",
+    "catastrophic-forgetting",
+    "plasticity-stability",
+    "memory-systems",
+    "stochastic-sampling",
+    "entropy-aware-design",
+    "trustworthy-ai"
+  ],
+  "target_deadline": "Open",
+  "title": "Entropy-Aware Memory Systems for Continual Learning: Balancing Neuroplasticity and Stability Under Stochastic Workloads",
+  "updated_at": "2026-03-28 18:47:14.634898+00:00"
+}

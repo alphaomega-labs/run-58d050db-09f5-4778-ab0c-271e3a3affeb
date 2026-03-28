@@ -1,0 +1,310 @@
+\begin{thebibliography}{39}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aggarwal et~al.(2023)Aggarwal, Binici, and Mitra]{chameleon_2023}
+Shivam Aggarwal, Kuluhan Binici, and Tulika Mitra.
+\newblock Chameleon: Dual memory replay for online continual learning on edge
+  devices.
+\newblock \url{https://doi.org/10.23919/DATE56975.2023.10137046}, 2023.
+\newblock URL \url{https://doi.org/10.23919/DATE56975.2023.10137046}.
+\newblock DATE; Accessed: 2026-03-28.
+
+\bibitem[Aljundi et~al.(2018)Aljundi, Babiloni, Elhoseiny, and
+  Rohrbach]{mas_2018}
+Rahaf Aljundi, Francesco Babiloni, Mohamed Elhoseiny, and Marcus Rohrbach.
+\newblock Memory aware synapses: Learning what (not) to forget.
+\newblock \url{https://arxiv.org/abs/1711.09601}, 2018.
+\newblock URL \url{https://arxiv.org/abs/1711.09601}.
+\newblock ECCV; Accessed: 2026-03-28.
+
+\bibitem[Aljundi et~al.(2019)Aljundi, Rohrbach, and Tuytelaars]{mir_2019}
+Rahaf Aljundi, Marcus Rohrbach, and Tinne Tuytelaars.
+\newblock Online continual learning with maximally interfered retrieval.
+\newblock \url{https://arxiv.org/abs/1908.04742}, 2019.
+\newblock URL \url{https://arxiv.org/abs/1908.04742}.
+\newblock NeurIPS; Accessed: 2026-03-28.
+
+\bibitem[Bellitto et~al.(2024)Bellitto, Bonicelli, and Boschini]{saliency_2024}
+Giovanni Bellitto, Lorenzo Bonicelli, and Matteo Boschini.
+\newblock Saliency-driven experience replay for continual learning.
+\newblock \url{https://doi.org/10.52202/079017-3284}, 2024.
+\newblock URL \url{https://doi.org/10.52202/079017-3284}.
+\newblock ICPRAM; Accessed: 2026-03-28.
+
+\bibitem[Bonicelli et~al.(2024)Bonicelli, Boschini, Buzzega, and
+  Calderara]{mammoth_2024}
+Lorenzo Bonicelli, Matteo Boschini, Pietro Buzzega, and Simone Calderara.
+\newblock Mammoth - a pytorch framework for benchmarking continual learning.
+\newblock \url{https://github.com/aimagelab/mammoth}, 2024.
+\newblock URL \url{https://github.com/aimagelab/mammoth}.
+\newblock GitHub; Accessed: 2026-03-28.
+
+\bibitem[Buzzega et~al.(2020)Buzzega, Boschini, Porrello, and
+  Abati]{derpp_2020}
+Pietro Buzzega, Matteo Boschini, Angelo Porrello, and Davide Abati.
+\newblock Dark experience for general continual learning: a strong, simple
+  baseline.
+\newblock \url{https://arxiv.org/abs/2004.07211}, 2020.
+\newblock URL \url{https://arxiv.org/abs/2004.07211}.
+\newblock arXiv; Accessed: 2026-03-28.
+
+\bibitem[Carta et~al.(2023)Carta, Pellegrini, Cossu, and
+  Hemati]{avalanche_2023}
+Antonio Carta, Lorenzo Pellegrini, Andrea Cossu, and Hamed Hemati.
+\newblock Avalanche: A pytorch library for deep continual learning.
+\newblock \url{https://jmlr.org/papers/v24/23-0130.html}, 2023.
+\newblock URL \url{https://jmlr.org/papers/v24/23-0130.html}.
+\newblock JMLR; Accessed: 2026-03-28.
+
+\bibitem[Chaudhry et~al.(2018)Chaudhry, Dokania, Ajanthan, and
+  Torr]{rwalk_2018}
+Arslan Chaudhry, Puneet~K. Dokania, Thalaiyasingam Ajanthan, and Philip H.~S.
+  Torr.
+\newblock Riemannian walk for incremental learning: Understanding forgetting
+  and intransigence.
+\newblock \url{https://doi.org/10.1007/978-3-030-01252-6_33}, 2018.
+\newblock URL \url{https://doi.org/10.1007/978-3-030-01252-6_33}.
+\newblock ECCV; Accessed: 2026-03-28.
+
+\bibitem[Chaudhry et~al.(2019)Chaudhry, Ranzato, Rohrbach, and
+  Elhoseiny]{agem_2019}
+Arslan Chaudhry, Marc'Aurelio Ranzato, Marcus Rohrbach, and Mohammad Elhoseiny.
+\newblock Efficient lifelong learning with a-gem.
+\newblock \url{https://arxiv.org/abs/1812.00420}, 2019.
+\newblock URL \url{https://arxiv.org/abs/1812.00420}.
+\newblock ICLR; Accessed: 2026-03-28.
+
+\bibitem[Feng et~al.(2023)Feng, Liu, and Chen]{traj_2023}
+Xiushi Feng, Shuncheng Liu, and Haitian Chen.
+\newblock Continual trajectory prediction with uncertainty-aware generative
+  memory replay.
+\newblock \url{https://doi.org/10.1109/ICDM58522.2023.00116}, 2023.
+\newblock URL \url{https://doi.org/10.1109/ICDM58522.2023.00116}.
+\newblock ICDM; Accessed: 2026-03-28.
+
+\bibitem[Good et~al.(2023)Good, Majmudar, and Dupuy]{coord_2023}
+Jack Good, Jimit Majmudar, and Christophe Dupuy.
+\newblock Coordinated replay sample selection for continual federated learning.
+\newblock \url{https://doi.org/10.18653/v1/2023.emnlp-industry.32}, 2023.
+\newblock URL \url{https://doi.org/10.18653/v1/2023.emnlp-industry.32}.
+\newblock EMNLP Industry; Accessed: 2026-03-28.
+
+\bibitem[Hao et~al.(2023)Hao, Phung, and Di]{enhanced_er_2023}
+Jiafu Hao, Son~Lam Phung, and Yang Di.
+\newblock Enhanced experience replay for class incremental continual learning.
+\newblock \url{https://doi.org/10.1109/DICTA60407.2023.00043}, 2023.
+\newblock URL \url{https://doi.org/10.1109/DICTA60407.2023.00043}.
+\newblock DICTA; Accessed: 2026-03-28.
+
+\bibitem[Jang et~al.(2021)Jang, Lee, Kim, and Hwang]{rainbow_2021}
+HyunJong Jang, Jongseok Lee, Donggeon Kim, and Sung~Ju Hwang.
+\newblock Rainbow memory: Continual learning with a memory of diverse samples.
+\newblock \url{https://arxiv.org/abs/2004.14972}, 2021.
+\newblock URL \url{https://arxiv.org/abs/2004.14972}.
+\newblock CVPR; Accessed: 2026-03-28.
+
+\bibitem[Julian et~al.(2024)Julian, Koh, and Bifet]{sketch_2024}
+Jack Julian, Yun~Sing Koh, and Albert Bifet.
+\newblock Sketch-based replay projection for continual learning.
+\newblock \url{https://doi.org/10.1145/3637528.3671714}, 2024.
+\newblock URL \url{https://doi.org/10.1145/3637528.3671714}.
+\newblock KDD; Accessed: 2026-03-28.
+
+\bibitem[Khajooeinejad et~al.(2025)Khajooeinejad, Chapariniya, and
+  Vukovic]{meta_replay_2025}
+Arash Khajooeinejad, Masoumeh Chapariniya, and Teodora Vukovic.
+\newblock Meta-replay with adaptive feature fusion.
+\newblock \url{https://doi.org/10.1109/SDS66131.2025.00031}, 2025.
+\newblock URL \url{https://doi.org/10.1109/SDS66131.2025.00031}.
+\newblock SDS; Accessed: 2026-03-28.
+
+\bibitem[Kim et~al.(2024)Kim, Liu, and Kwon]{sprint_2024}
+Min-Seon Kim, Ling Liu, and Hyuk-Yoon Kwon.
+\newblock Sprint: Self-paced continual learning with adaptive curriculum and
+  memory replay.
+\newblock \url{https://doi.org/10.1109/BIGDATA62323.2024.10825931}, 2024.
+\newblock URL \url{https://doi.org/10.1109/BIGDATA62323.2024.10825931}.
+\newblock IEEE BigData; Accessed: 2026-03-28.
+
+\bibitem[Kirkpatrick et~al.(2017)Kirkpatrick, Pascanu, Rabinowitz, and
+  Veness]{ewc_2017}
+James Kirkpatrick, Razvan Pascanu, Neil Rabinowitz, and Joel Veness.
+\newblock Overcoming catastrophic forgetting in neural networks.
+\newblock \url{https://doi.org/10.1073/pnas.1611835114}, 2017.
+\newblock URL \url{https://doi.org/10.1073/pnas.1611835114}.
+\newblock PNAS; Accessed: 2026-03-28.
+
+\bibitem[Krawczyk \& Gepperth(2024)Krawczyk and Gepperth]{adiabatic_2024}
+Alexander Krawczyk and Alexander Gepperth.
+\newblock Adiabatic replay for continual learning.
+\newblock \url{https://doi.org/10.1109/IJCNN60899.2024.10651381}, 2024.
+\newblock URL \url{https://doi.org/10.1109/IJCNN60899.2024.10651381}.
+\newblock IJCNN; Accessed: 2026-03-28.
+
+\bibitem[Lange et~al.(2021)Lange, Aljundi, Masana, and Parisot]{delange_2021}
+Matthias~De Lange, Rahaf Aljundi, Marc Masana, and Sarah Parisot.
+\newblock A continual learning survey: Defying forgetting in classification
+  tasks.
+\newblock \url{https://doi.org/10.1109/TPAMI.2021.3057446}, 2021.
+\newblock URL \url{https://doi.org/10.1109/TPAMI.2021.3057446}.
+\newblock IEEE TPAMI; Accessed: 2026-03-28.
+
+\bibitem[Li \& Tang(2024)Li and Tang]{mgser_2024}
+Xingyu Li and Bo~Tang.
+\newblock Mgser-sam: Memory-guided soft experience replay with sharpness-aware
+  optimization.
+\newblock \url{https://doi.org/10.1109/IJCNN60899.2024.10650091}, 2024.
+\newblock URL \url{https://doi.org/10.1109/IJCNN60899.2024.10650091}.
+\newblock IJCNN; Accessed: 2026-03-28.
+
+\bibitem[Li \& Hoiem(2016)Li and Hoiem]{lwf_2016}
+Zhizhong Li and Derek Hoiem.
+\newblock Learning without forgetting.
+\newblock \url{https://doi.org/10.1007/978-3-319-46493-0_37}, 2016.
+\newblock URL \url{https://doi.org/10.1007/978-3-319-46493-0_37}.
+\newblock ECCV; Accessed: 2026-03-28.
+
+\bibitem[Lopez-Paz \& Ranzato(2017)Lopez-Paz and Ranzato]{gem_2017}
+David Lopez-Paz and Marc'Aurelio Ranzato.
+\newblock Gradient episodic memory for continual learning.
+\newblock \url{https://arxiv.org/abs/1706.08840}, 2017.
+\newblock URL \url{https://arxiv.org/abs/1706.08840}.
+\newblock NeurIPS; Accessed: 2026-03-28.
+
+\bibitem[Maekawa et~al.(2023)Maekawa, Kamigaito, Funakoshi, and
+  Okumura]{hippocampal_2023}
+Aru Maekawa, Hidetaka Kamigaito, Kotaro Funakoshi, and Manabu Okumura.
+\newblock Generative replay inspired by hippocampal memory indexing for
+  continual language learning.
+\newblock \url{https://doi.org/10.18653/v1/2023.eacl-main.65}, 2023.
+\newblock URL \url{https://doi.org/10.18653/v1/2023.eacl-main.65}.
+\newblock EACL; Accessed: 2026-03-28.
+
+\bibitem[M'hamdi \& May(2024)M'hamdi and May]{leitner_2024}
+Meryem M'hamdi and Jonathan May.
+\newblock Leitner-guided memory replay for cross-lingual continual learning.
+\newblock \url{https://doi.org/10.18653/v1/2024.naacl-long.432}, 2024.
+\newblock URL \url{https://doi.org/10.18653/v1/2024.naacl-long.432}.
+\newblock NAACL; Accessed: 2026-03-28.
+
+\bibitem[Organization(2026)]{baselines_repo}
+ContinualAI Organization.
+\newblock continual-learning-baselines.
+\newblock \url{https://github.com/ContinualAI/continual-learning-baselines},
+  2026.
+\newblock URL
+  \url{https://github.com/ContinualAI/continual-learning-baselines}.
+\newblock GitHub; Accessed: 2026-03-28.
+
+\bibitem[Patra et~al.(2025)Patra, Wu, and Sundaresan]{latent_2025}
+Arijit Patra, Jinge Wu, and Vaanathi Sundaresan.
+\newblock Attentive latent replay for continual learning in pathology.
+\newblock \url{https://doi.org/10.1109/ISBI60581.2025.10980701}, 2025.
+\newblock URL \url{https://doi.org/10.1109/ISBI60581.2025.10980701}.
+\newblock ISBI; Accessed: 2026-03-28.
+
+\bibitem[Prabhu et~al.(2020)Prabhu, Torr, and Dokania]{gdumb_2020}
+Ameya Prabhu, Philip H.~S. Torr, and Puneet~K. Dokania.
+\newblock Gdumb: A simple approach that questions our progress in continual
+  learning.
+\newblock \url{https://doi.org/10.1007/978-3-030-58536-5_31}, 2020.
+\newblock URL \url{https://doi.org/10.1007/978-3-030-58536-5_31}.
+\newblock ECCV; Accessed: 2026-03-28.
+
+\bibitem[Proietti et~al.(2023)Proietti, Ragno, and Capobianco]{snn_2023}
+Michela Proietti, Alessio Ragno, and Roberto Capobianco.
+\newblock Memory replay for continual learning with spiking neural networks.
+\newblock \url{https://doi.org/10.1109/MLSP55844.2023.10285911}, 2023.
+\newblock URL \url{https://doi.org/10.1109/MLSP55844.2023.10285911}.
+\newblock MLSP; Accessed: 2026-03-28.
+
+\bibitem[Rebuffi et~al.(2017)Rebuffi, Kolesnikov, Sperl, and
+  Lampert]{icarl_2017}
+Sylvestre-Alvise Rebuffi, Alexander Kolesnikov, Georg Sperl, and Christoph~H.
+  Lampert.
+\newblock icarl: Incremental classifier and representation learning.
+\newblock \url{https://doi.org/10.1109/CVPR.2017.587}, 2017.
+\newblock URL \url{https://doi.org/10.1109/CVPR.2017.587}.
+\newblock CVPR; Accessed: 2026-03-28.
+
+\bibitem[Rolnick et~al.(2019)Rolnick, Ahuja, Schwarz, and Lillicrap]{er_2019}
+David Rolnick, Aravind Ahuja, Jonathan Schwarz, and Timothy Lillicrap.
+\newblock Experience replay for continual learning.
+\newblock \url{https://arxiv.org/abs/1811.11682}, 2019.
+\newblock URL \url{https://arxiv.org/abs/1811.11682}.
+\newblock NeurIPS; Accessed: 2026-03-28.
+
+\bibitem[Rusu et~al.(2016)Rusu, Rabinowitz, Desjardins, and
+  Soyer]{progressive_2016}
+Andrei~A. Rusu, Neil~C. Rabinowitz, Guillaume Desjardins, and Hubert Soyer.
+\newblock Progressive neural networks.
+\newblock \url{https://arxiv.org/abs/1606.04671}, 2016.
+\newblock URL \url{https://arxiv.org/abs/1606.04671}.
+\newblock arXiv; Accessed: 2026-03-28.
+
+\bibitem[Serria et~al.(2025)Serria, Minhas, and Awwad]{prototype_2025}
+Elham~Karam Serria, Mishal~Fatima Minhas, and Falah Awwad.
+\newblock Prototype replay: Memory-efficient continual learning via
+  class-conditioned centroids.
+\newblock \url{https://doi.org/10.1109/ICM66518.2025.11321318}, 2025.
+\newblock URL \url{https://doi.org/10.1109/ICM66518.2025.11321318}.
+\newblock ICM; Accessed: 2026-03-28.
+
+\bibitem[Shin et~al.(2017)Shin, Lee, Kim, and Kim]{dgr_2017}
+Hanul Shin, Jung~Kwon Lee, Jaehong Kim, and Jiwon Kim.
+\newblock Continual learning with deep generative replay.
+\newblock \url{https://arxiv.org/abs/1705.08690}, 2017.
+\newblock URL \url{https://arxiv.org/abs/1705.08690}.
+\newblock NeurIPS; Accessed: 2026-03-28.
+
+\bibitem[Smith et~al.(2024)Smith, Valkov, Halbe, and Gutta]{amr_2024}
+James~Seale Smith, Lazar Valkov, Shaunak Halbe, and Vyshnavi Gutta.
+\newblock Adaptive memory replay for continual learning.
+\newblock \url{https://doi.org/10.1109/CVPRW63382.2024.00364}, 2024.
+\newblock URL \url{https://doi.org/10.1109/CVPRW63382.2024.00364}.
+\newblock CVPRW; Accessed: 2026-03-28.
+
+\bibitem[van~de Ven \& Tolias(2019)van~de Ven and Tolias]{scenario_2019}
+Gido~M. van~de Ven and Andreas~S. Tolias.
+\newblock Three scenarios for continual learning.
+\newblock \url{https://arxiv.org/abs/1904.07734}, 2019.
+\newblock URL \url{https://arxiv.org/abs/1904.07734}.
+\newblock arXiv; Accessed: 2026-03-28.
+
+\bibitem[van~de Ven et~al.(2020)van~de Ven, Siegelmann, and
+  Tolias]{brain_replay_2020}
+Gido~M. van~de Ven, Hava~T. Siegelmann, and Andreas~S. Tolias.
+\newblock Brain-inspired replay for continual learning with artificial neural
+  networks.
+\newblock \url{https://doi.org/10.1038/s41467-020-17866-2}, 2020.
+\newblock URL \url{https://doi.org/10.1038/s41467-020-17866-2}.
+\newblock Nature Communications; Accessed: 2026-03-28.
+
+\bibitem[van~de Ven et~al.(2022)van~de Ven, Tuytelaars, and
+  Tolias]{three_types_2022}
+Gido~M. van~de Ven, Tinne Tuytelaars, and Andreas~S. Tolias.
+\newblock Three types of incremental learning.
+\newblock \url{https://doi.org/10.1038/s42256-022-00568-3}, 2022.
+\newblock URL \url{https://doi.org/10.1038/s42256-022-00568-3}.
+\newblock Nature Machine Intelligence; Accessed: 2026-03-28.
+
+\bibitem[Verwimp et~al.(2021)Verwimp, Lange, and Tuytelaars]{rehearsal_2021}
+Eli Verwimp, Matthias~De Lange, and Tinne Tuytelaars.
+\newblock Rehearsal revealed: The limits and merits of revisiting samples in
+  continual learning.
+\newblock \url{https://doi.org/10.1109/ICCV48922.2021.00925}, 2021.
+\newblock URL \url{https://doi.org/10.1109/ICCV48922.2021.00925}.
+\newblock ICCV; Accessed: 2026-03-28.
+
+\bibitem[Zenke et~al.(2017)Zenke, Poole, and Ganguli]{si_2017}
+Friedemann Zenke, Ben Poole, and Surya Ganguli.
+\newblock Continual learning through synaptic intelligence.
+\newblock \url{https://proceedings.mlr.press/v70/zenke17a.html}, 2017.
+\newblock URL \url{https://proceedings.mlr.press/v70/zenke17a.html}.
+\newblock ICML; Accessed: 2026-03-28.
+
+\end{thebibliography}

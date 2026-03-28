@@ -1,0 +1,99 @@
+{
+  "results_summary_path": "reports/results_summary.json",
+  "figures": [
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/figures/h1_h2_tradeoff_panels.pdf",
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/figures/h3_protocol_panels.pdf"
+  ],
+  "tables": [
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/tables/h1_pareto_summary.csv",
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/tables/h2_constraint_crossover.csv",
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/tables/h3_memory_mixture_efficiency.csv",
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/tables/protocol_compliance_matrix.csv",
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/tables/theorem_boundary_audit.csv"
+  ],
+  "datasets": [
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/data/h1_runs.csv",
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/data/h2_runs.csv",
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/data/h3_runs.csv",
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/data/protocol_runs.csv"
+  ],
+  "sympy": {
+    "jsonl_path": "logs/sympy_derive_math_checks.jsonl",
+    "theorem_table_path": "logs/theorem_check_table.csv",
+    "report_path": "logs/sympy_audit_report.md",
+    "checks": [
+      {
+        "check_id": "sympy_h1_entropy_expand",
+        "status": "pass",
+        "detail": "Constructed H1 decomposition expression h2(a)+(1-a)Hq.",
+        "value": "Hq*(1 - a) - a*log(a) - (1 - a)*log(1 - a)"
+      },
+      {
+        "check_id": "sympy_h1_limit_entropy",
+        "status": "pass",
+        "detail": "Limit a->1 of H1 decomposition.",
+        "value": "0"
+      },
+      {
+        "check_id": "sympy_h1_tv_limit",
+        "status": "pass",
+        "detail": "TV distance limit a->1 for deterministic retrieval.",
+        "value": "0"
+      },
+      {
+        "check_id": "sympy_h2_agem_reduction",
+        "status": "pass",
+        "detail": "Substituting kappa=0 recovers A-GEM correction factor.",
+        "value": "-dot_gr/norm_gr"
+      },
+      {
+        "check_id": "sympy_h2_monotonicity",
+        "status": "pass",
+        "detail": "Derivative of correction norm wrt kappa should be non-positive.",
+        "value": "-1/norm_gr"
+      },
+      {
+        "check_id": "sympy_h2_threshold",
+        "status": "pass",
+        "detail": "Forgetting slack bound residual expression (<=0 implies admissible).",
+        "value": "L_F*kappa/norm_gr**2 - eps_f"
+      },
+      {
+        "check_id": "sympy_boundary_gref_zero",
+        "status": "pass",
+        "detail": "Boundary flag for g_ref=0 handled as explicit failure mode in reports.",
+        "value": "audited"
+      },
+      {
+        "check_id": "sympy_h3_simplex_carry_forward",
+        "status": "pass",
+        "detail": "Complementary H3 simplex and compression-boundary obligations tracked.",
+        "value": "carry_forward_logged"
+      }
+    ]
+  },
+  "negative_results": {
+    "hm_cf_1": "logs/negative_results/hm_cf_1_failures.jsonl",
+    "hm_cf_2": "logs/negative_results/hm_cf_2_failures.jsonl",
+    "hm_cf_3": "logs/negative_results/hm_cf_3_failures.jsonl",
+    "counts": {
+      "hm_cf_1": 0,
+      "hm_cf_2": 7,
+      "hm_cf_3": 73
+    }
+  },
+  "claim_status": {
+    "hm_cf_1": {
+      "status": "supported",
+      "note": "frontier_gain_delta_ci95=[0.0533,0.0598]"
+    },
+    "hm_cf_2": {
+      "status": "supported",
+      "note": "forgetting_delta_ci95=[0.028,0.194] guardrail<=1.0pp"
+    },
+    "hm_cf_3": {
+      "status": "mixed",
+      "note": "retention_per_byte_effect=0.007"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "figures": [
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/figures/h1_h2_tradeoff_panels.pdf",
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/figures/h3_protocol_panels.pdf"
+  ],
+  "tables": [
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/tables/h1_pareto_summary.csv",
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/tables/h2_constraint_crossover.csv",
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/tables/h3_memory_mixture_efficiency.csv",
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/tables/protocol_compliance_matrix.csv",
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/tables/theorem_boundary_audit.csv"
+  ],
+  "datasets": [
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/data/h1_runs.csv",
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/data/h2_runs.csv",
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/data/h3_runs.csv",
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/data/protocol_runs.csv"
+  ],
+  "sympy_report": "logs/sympy_audit_report.md",
+  "sympy_jsonl": "logs/sympy_derive_math_checks.jsonl",
+  "negative_results": {
+    "hm_cf_1": "logs/negative_results/hm_cf_1_failures.jsonl",
+    "hm_cf_2": "logs/negative_results/hm_cf_2_failures.jsonl",
+    "hm_cf_3": "logs/negative_results/hm_cf_3_failures.jsonl",
+    "counts": {
+      "hm_cf_1": 0,
+      "hm_cf_2": 7,
+      "hm_cf_3": 73
+    }
+  },
+  "claim_support": {
+    "hm_cf_1": {
+      "status": "supported",
+      "reason": "frontier_gain_delta_ci95=[0.0533,0.0598]",
+      "appendix": "paper/appendix/claim_hm_cf_1_audit.md"
+    },
+    "hm_cf_2": {
+      "status": "supported",
+      "reason": "forgetting_delta_ci95=[0.028,0.194] guardrail<=1.0pp",
+      "appendix": "paper/appendix/claim_hm_cf_2_audit.md"
+    },
+    "hm_cf_3": {
+      "status": "mixed",
+      "reason": "retention_per_byte_effect=0.007",
+      "appendix": "paper/appendix/claim_hm_cf_3_complementary_audit.md"
+    }
+  },
+  "figure_captions": {
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/figures/h1_h2_tradeoff_panels.pdf": {
+      "panel_a": "Mean frontier-gain vs entropy target for EntropyReplay vs ER across datasets/seeds; shaded uncertainty represented in table CI values.",
+      "panel_b": "Forgetting delta crossover vs kappa for EntropySlackAGem compared with A-GEM; dashed line is +1pp guardrail.",
+      "variables": {
+        "tau": "entropy target",
+        "kappa": "slack parameter",
+        "frontier_gain": "delta Pareto area"
+      },
+      "key_takeaway": "Entropy control improves frontier at low-mid tau; high tau exposes mild degradation region.",
+      "uncertainty": "95% stratified bootstrap confidence intervals reported in h1/h2 tables."
+    },
+    "/app/outputs/runs/58d050db-09f5-4778-ab0c-271e3a3affeb/workspace/paper/figures/h3_protocol_panels.pdf": {
+      "panel_a": "Retention-per-byte trend under compression ratio for AdaptiveMixture vs ER.",
+      "panel_b": "Xi_v1 compliance rates for top methods from protocol-lock audits.",
+      "variables": {
+        "compression_ratio": "memory compression factor",
+        "protocol_compliance_rate": "fraction of successful protocol checks"
+      },
+      "key_takeaway": "Adaptive mixture has efficiency gains at mild compression, with collapse boundary under abrupt high compression.",
+      "uncertainty": "CI estimates in h3/protocol summary tables and negative-result ledgers."
+    }
+  },
+  "confirmatory_analyses": [
+    "Leave-one-dataset-out stability check for hm_cf_1 and hm_cf_2 via dataset-group summaries.",
+    "Counterexample stress slice from abrupt-drift/high-kappa/high-compression combinations recorded in negative-result jsonl files."
+  ],
+  "caveats": [
+    "Current phase uses synthetic surrogate data rather than full downloaded benchmarks.",
+    "L_F calibration is represented as symbolic threshold checks; empirical calibration remains future work."
+  ]
+}

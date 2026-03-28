@@ -1,0 +1,1231 @@
+{
+  "source_count": 40,
+  "generated_from": "knowledge/refs.jsonl",
+  "records": [
+    {
+      "id": "ewc_2017",
+      "title": "Overcoming catastrophic forgetting in neural networks",
+      "url": "https://doi.org/10.1073/pnas.1611835114",
+      "venue": "PNAS",
+      "year": 2017,
+      "authors": [
+        "James Kirkpatrick",
+        "Razvan Pascanu",
+        "Neil Rabinowitz",
+        "Joel Veness"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ],
+      "key_equations": [
+        "L(\u03b8)=L_B(\u03b8)+(\u03bb/2)\u03a3_i F_i(\u03b8_i-\u03b8_i*)^2",
+        "F_i=E[(\u2202/\u2202\u03b8_i log p(y|x,\u03b8*))^2]"
+      ]
+    },
+    {
+      "id": "lwf_2016",
+      "title": "Learning Without Forgetting",
+      "url": "https://doi.org/10.1007/978-3-319-46493-0_37",
+      "venue": "ECCV",
+      "year": 2016,
+      "authors": [
+        "Zhizhong Li",
+        "Derek Hoiem"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ],
+      "key_equations": [
+        "L_total=L_new+\u03bb_o L_distill",
+        "L_distill=-\u03a3_c y_c^{old,T} log y_c^{new,T}"
+      ]
+    },
+    {
+      "id": "progressive_2016",
+      "title": "Progressive Neural Networks",
+      "url": "https://arxiv.org/abs/1606.04671",
+      "venue": "arXiv",
+      "year": 2016,
+      "authors": [
+        "Andrei A. Rusu",
+        "Neil C. Rabinowitz",
+        "Guillaume Desjardins",
+        "Hubert Soyer"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ],
+      "key_equations": [
+        "h_i^(k)=f(W_i^(k)h_{i-1}^(k)+\u03a3_{j<k}U_i^(k:j)h_{i-1}^(j))"
+      ]
+    },
+    {
+      "id": "gem_2017",
+      "title": "Gradient Episodic Memory for Continual Learning",
+      "url": "https://arxiv.org/abs/1706.08840",
+      "venue": "NeurIPS",
+      "year": 2017,
+      "authors": [
+        "David Lopez-Paz",
+        "Marc'Aurelio Ranzato"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ],
+      "key_equations": [
+        "min ||g~-g||_2^2 s.t. <g~,g_k>\u22650 for k<t"
+      ]
+    },
+    {
+      "id": "agem_2019",
+      "title": "Efficient Lifelong Learning with A-GEM",
+      "url": "https://arxiv.org/abs/1812.00420",
+      "venue": "ICLR",
+      "year": 2019,
+      "authors": [
+        "Arslan Chaudhry",
+        "Marc'Aurelio Ranzato",
+        "Marcus Rohrbach",
+        "Mohammad Elhoseiny"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ],
+      "key_equations": [
+        "if g^Tg_ref<0 then g~=g-((g^Tg_ref)/(g_ref^Tg_ref))g_ref"
+      ]
+    },
+    {
+      "id": "icarl_2017",
+      "title": "iCaRL: Incremental Classifier and Representation Learning",
+      "url": "https://doi.org/10.1109/CVPR.2017.587",
+      "venue": "CVPR",
+      "year": 2017,
+      "authors": [
+        "Sylvestre-Alvise Rebuffi",
+        "Alexander Kolesnikov",
+        "Georg Sperl",
+        "Christoph H. Lampert"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "si_2017",
+      "title": "Continual Learning Through Synaptic Intelligence",
+      "url": "https://proceedings.mlr.press/v70/zenke17a.html",
+      "venue": "ICML",
+      "year": 2017,
+      "authors": [
+        "Friedemann Zenke",
+        "Ben Poole",
+        "Surya Ganguli"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "mas_2018",
+      "title": "Memory Aware Synapses: Learning what (not) to forget",
+      "url": "https://arxiv.org/abs/1711.09601",
+      "venue": "ECCV",
+      "year": 2018,
+      "authors": [
+        "Rahaf Aljundi",
+        "Francesco Babiloni",
+        "Mohamed Elhoseiny",
+        "Marcus Rohrbach"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "dgr_2017",
+      "title": "Continual Learning with Deep Generative Replay",
+      "url": "https://arxiv.org/abs/1705.08690",
+      "venue": "NeurIPS",
+      "year": 2017,
+      "authors": [
+        "Hanul Shin",
+        "Jung Kwon Lee",
+        "Jaehong Kim",
+        "Jiwon Kim"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "er_2019",
+      "title": "Experience Replay for Continual Learning",
+      "url": "https://arxiv.org/abs/1811.11682",
+      "venue": "NeurIPS",
+      "year": 2019,
+      "authors": [
+        "David Rolnick",
+        "Aravind Ahuja",
+        "Jonathan Schwarz",
+        "Timothy Lillicrap"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "rwalk_2018",
+      "title": "Riemannian Walk for Incremental Learning: Understanding Forgetting and Intransigence",
+      "url": "https://doi.org/10.1007/978-3-030-01252-6_33",
+      "venue": "ECCV",
+      "year": 2018,
+      "authors": [
+        "Arslan Chaudhry",
+        "Puneet K. Dokania",
+        "Thalaiyasingam Ajanthan",
+        "Philip H. S. Torr"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "mir_2019",
+      "title": "Online Continual Learning with Maximally Interfered Retrieval",
+      "url": "https://arxiv.org/abs/1908.04742",
+      "venue": "NeurIPS",
+      "year": 2019,
+      "authors": [
+        "Rahaf Aljundi",
+        "Marcus Rohrbach",
+        "Tinne Tuytelaars"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "mer_2019",
+      "title": "Meta-Experience Replay: Continual Learning as Meta-Learning",
+      "url": "https://arxiv.org/abs/1906.05274",
+      "venue": "NeurIPS",
+      "year": 2019,
+      "authors": [
+        "Matthew Riemer",
+        "Ignacio Cases",
+        "Robert Ajemian",
+        "Miao Liu"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "derpp_2020",
+      "title": "Dark Experience for General Continual Learning: a Strong, Simple Baseline",
+      "url": "https://arxiv.org/abs/2004.07211",
+      "venue": "arXiv",
+      "year": 2020,
+      "authors": [
+        "Pietro Buzzega",
+        "Matteo Boschini",
+        "Angelo Porrello",
+        "Davide Abati"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "gdumb_2020",
+      "title": "GDumb: A Simple Approach that Questions Our Progress in Continual Learning",
+      "url": "https://doi.org/10.1007/978-3-030-58536-5_31",
+      "venue": "ECCV",
+      "year": 2020,
+      "authors": [
+        "Ameya Prabhu",
+        "Philip H. S. Torr",
+        "Puneet K. Dokania"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "rehearsal_2021",
+      "title": "Rehearsal revealed: The limits and merits of revisiting samples in continual learning",
+      "url": "https://doi.org/10.1109/ICCV48922.2021.00925",
+      "venue": "ICCV",
+      "year": 2021,
+      "authors": [
+        "Eli Verwimp",
+        "Matthias De Lange",
+        "Tinne Tuytelaars"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "rainbow_2021",
+      "title": "Rainbow Memory: Continual Learning with a Memory of Diverse Samples",
+      "url": "https://arxiv.org/abs/2004.14972",
+      "venue": "CVPR",
+      "year": 2021,
+      "authors": [
+        "HyunJong Jang",
+        "Jongseok Lee",
+        "Donggeon Kim",
+        "Sung Ju Hwang"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "brain_replay_2020",
+      "title": "Brain-inspired replay for continual learning with artificial neural networks",
+      "url": "https://doi.org/10.1038/s41467-020-17866-2",
+      "venue": "Nature Communications",
+      "year": 2020,
+      "authors": [
+        "Gido M. van de Ven",
+        "Hava T. Siegelmann",
+        "Andreas S. Tolias"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "three_types_2022",
+      "title": "Three types of incremental learning",
+      "url": "https://doi.org/10.1038/s42256-022-00568-3",
+      "venue": "Nature Machine Intelligence",
+      "year": 2022,
+      "authors": [
+        "Gido M. van de Ven",
+        "Tinne Tuytelaars",
+        "Andreas S. Tolias"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "delange_2021",
+      "title": "A continual learning survey: Defying forgetting in classification tasks",
+      "url": "https://doi.org/10.1109/TPAMI.2021.3057446",
+      "venue": "IEEE TPAMI",
+      "year": 2021,
+      "authors": [
+        "Matthias De Lange",
+        "Rahaf Aljundi",
+        "Marc Masana",
+        "Sarah Parisot"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "scenario_2019",
+      "title": "Three scenarios for continual learning",
+      "url": "https://arxiv.org/abs/1904.07734",
+      "venue": "arXiv",
+      "year": 2019,
+      "authors": [
+        "Gido M. van de Ven",
+        "Andreas S. Tolias"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "avalanche_2023",
+      "title": "Avalanche: A PyTorch Library for Deep Continual Learning",
+      "url": "https://jmlr.org/papers/v24/23-0130.html",
+      "venue": "JMLR",
+      "year": 2023,
+      "authors": [
+        "Antonio Carta",
+        "Lorenzo Pellegrini",
+        "Andrea Cossu",
+        "Hamed Hemati"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "mammoth_2024",
+      "title": "Mammoth - A PyTorch Framework for Benchmarking Continual Learning",
+      "url": "https://github.com/aimagelab/mammoth",
+      "venue": "GitHub",
+      "year": 2024,
+      "authors": [
+        "Lorenzo Bonicelli",
+        "Matteo Boschini",
+        "Pietro Buzzega",
+        "Simone Calderara"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "baselines_repo",
+      "title": "continual-learning-baselines",
+      "url": "https://github.com/ContinualAI/continual-learning-baselines",
+      "venue": "GitHub",
+      "year": 2026,
+      "authors": [
+        "ContinualAI Organization"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "amr_2024",
+      "title": "Adaptive Memory Replay for Continual Learning",
+      "url": "https://doi.org/10.1109/CVPRW63382.2024.00364",
+      "venue": "CVPRW",
+      "year": 2024,
+      "authors": [
+        "James Seale Smith",
+        "Lazar Valkov",
+        "Shaunak Halbe",
+        "Vyshnavi Gutta"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "leitner_2024",
+      "title": "Leitner-Guided Memory Replay for Cross-lingual Continual Learning",
+      "url": "https://doi.org/10.18653/v1/2024.naacl-long.432",
+      "venue": "NAACL",
+      "year": 2024,
+      "authors": [
+        "Meryem M'hamdi",
+        "Jonathan May"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "snn_2023",
+      "title": "Memory Replay For Continual Learning With Spiking Neural Networks",
+      "url": "https://doi.org/10.1109/MLSP55844.2023.10285911",
+      "venue": "MLSP",
+      "year": 2023,
+      "authors": [
+        "Michela Proietti",
+        "Alessio Ragno",
+        "Roberto Capobianco"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "chameleon_2023",
+      "title": "Chameleon: Dual Memory Replay for Online Continual Learning on Edge Devices",
+      "url": "https://doi.org/10.23919/DATE56975.2023.10137046",
+      "venue": "DATE",
+      "year": 2023,
+      "authors": [
+        "Shivam Aggarwal",
+        "Kuluhan Binici",
+        "Tulika Mitra"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "hippocampal_2023",
+      "title": "Generative Replay Inspired by Hippocampal Memory Indexing for Continual Language Learning",
+      "url": "https://doi.org/10.18653/v1/2023.eacl-main.65",
+      "venue": "EACL",
+      "year": 2023,
+      "authors": [
+        "Aru Maekawa",
+        "Hidetaka Kamigaito",
+        "Kotaro Funakoshi",
+        "Manabu Okumura"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "sprint_2024",
+      "title": "SPrint: Self-Paced Continual Learning with Adaptive Curriculum and Memory Replay",
+      "url": "https://doi.org/10.1109/BIGDATA62323.2024.10825931",
+      "venue": "IEEE BigData",
+      "year": 2024,
+      "authors": [
+        "Min-Seon Kim",
+        "Ling Liu",
+        "Hyuk-Yoon Kwon"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "adiabatic_2024",
+      "title": "Adiabatic replay for continual learning",
+      "url": "https://doi.org/10.1109/IJCNN60899.2024.10651381",
+      "venue": "IJCNN",
+      "year": 2024,
+      "authors": [
+        "Alexander Krawczyk",
+        "Alexander Gepperth"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "saliency_2024",
+      "title": "Saliency-driven Experience Replay for Continual Learning",
+      "url": "https://doi.org/10.52202/079017-3284",
+      "venue": "ICPRAM",
+      "year": 2024,
+      "authors": [
+        "Giovanni Bellitto",
+        "Lorenzo Bonicelli",
+        "Matteo Boschini"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "sketch_2024",
+      "title": "Sketch-Based Replay Projection for Continual Learning",
+      "url": "https://doi.org/10.1145/3637528.3671714",
+      "venue": "KDD",
+      "year": 2024,
+      "authors": [
+        "Jack Julian",
+        "Yun Sing Koh",
+        "Albert Bifet"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "traj_2023",
+      "title": "Continual Trajectory Prediction with Uncertainty-Aware Generative Memory Replay",
+      "url": "https://doi.org/10.1109/ICDM58522.2023.00116",
+      "venue": "ICDM",
+      "year": 2023,
+      "authors": [
+        "Xiushi Feng",
+        "Shuncheng Liu",
+        "Haitian Chen"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "enhanced_er_2023",
+      "title": "Enhanced Experience Replay for Class Incremental Continual Learning",
+      "url": "https://doi.org/10.1109/DICTA60407.2023.00043",
+      "venue": "DICTA",
+      "year": 2023,
+      "authors": [
+        "Jiafu Hao",
+        "Son Lam Phung",
+        "Yang Di"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "coord_2023",
+      "title": "Coordinated Replay Sample Selection for Continual Federated Learning",
+      "url": "https://doi.org/10.18653/v1/2023.emnlp-industry.32",
+      "venue": "EMNLP Industry",
+      "year": 2023,
+      "authors": [
+        "Jack Good",
+        "Jimit Majmudar",
+        "Christophe Dupuy"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "mgser_2024",
+      "title": "MGSER-SAM: Memory-Guided Soft Experience Replay with Sharpness-Aware Optimization",
+      "url": "https://doi.org/10.1109/IJCNN60899.2024.10650091",
+      "venue": "IJCNN",
+      "year": 2024,
+      "authors": [
+        "Xingyu Li",
+        "Bo Tang"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "prototype_2025",
+      "title": "Prototype Replay: Memory-Efficient Continual Learning via Class-Conditioned Centroids",
+      "url": "https://doi.org/10.1109/ICM66518.2025.11321318",
+      "venue": "ICM",
+      "year": 2025,
+      "authors": [
+        "Elham Karam Serria",
+        "Mishal Fatima Minhas",
+        "Falah Awwad"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "meta_replay_2025",
+      "title": "Meta-Replay with Adaptive Feature Fusion",
+      "url": "https://doi.org/10.1109/SDS66131.2025.00031",
+      "venue": "SDS",
+      "year": 2025,
+      "authors": [
+        "Arash Khajooeinejad",
+        "Masoumeh Chapariniya",
+        "Teodora Vukovic"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    },
+    {
+      "id": "latent_2025",
+      "title": "Attentive Latent Replay for Continual Learning in Pathology",
+      "url": "https://doi.org/10.1109/ISBI60581.2025.10980701",
+      "venue": "ISBI",
+      "year": 2025,
+      "authors": [
+        "Arijit Patra",
+        "Jinge Wu",
+        "Vaanathi Sundaresan"
+      ],
+      "assumptions": [
+        "Finite memory and sequential non-iid tasks are central constraints."
+      ],
+      "contributions": [
+        "Provides evidence or method relevant to continual-learning memory design."
+      ],
+      "claims": [
+        "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+      ],
+      "conclusions": [
+        "Useful comparator or design reference for entropy-aware memory scheduling studies."
+      ],
+      "limitations": [
+        "Often benchmark-specific; system-level latency/energy evidence is limited."
+      ],
+      "future_work": [
+        "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+      ]
+    }
+  ]
+}

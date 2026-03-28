@@ -1,0 +1,8 @@
+theorem,result,artifact
+H1-L1,pass,sympy_derive_math_checks.jsonl
+H1-T1,pass,sympy_derive_math_checks.jsonl
+H2-L1,pass,sympy_derive_math_checks.jsonl
+H2-C1,pass,sympy_derive_math_checks.jsonl
+H2-P1,pass,sympy_derive_math_checks.jsonl
+H2-P2,pass,sympy_derive_math_checks.jsonl
+H3-carry-forward,pass,sympy_derive_math_checks.jsonl

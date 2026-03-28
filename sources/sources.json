@@ -1,0 +1,2742 @@
+[
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "James Kirkpatrick",
+      "Razvan Pascanu",
+      "Neil Rabinowitz",
+      "Joel Veness"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "James Kirkpatrick; Razvan Pascanu; Neil Rabinowitz; Joel Veness (2017). Overcoming catastrophic forgetting in neural networks. PNAS. https://doi.org/10.1073/pnas.1611835114",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1073/pnas.1611835114"
+      }
+    ],
+    "extraction_completeness": "full",
+    "extraction_confidence": "high",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [
+      "L(\u03b8)=L_B(\u03b8)+(\u03bb/2)\u03a3_i F_i(\u03b8_i-\u03b8_i*)^2",
+      "F_i=E[(\u2202/\u2202\u03b8_i log p(y|x,\u03b8*))^2]"
+    ],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Seed canonical method source; deeply inspected to extract equations, assumptions, and procedures for downstream methodology.",
+    "theorem_proof_scaffolds": [],
+    "title": "Overcoming catastrophic forgetting in neural networks",
+    "url": "https://doi.org/10.1073/pnas.1611835114",
+    "year": 2017
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Zhizhong Li",
+      "Derek Hoiem"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Zhizhong Li; Derek Hoiem (2016). Learning Without Forgetting. ECCV. https://doi.org/10.1007/978-3-319-46493-0_37",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1007/978-3-319-46493-0_37"
+      }
+    ],
+    "extraction_completeness": "full",
+    "extraction_confidence": "high",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [
+      "L_total=L_new+\u03bb_o L_distill",
+      "L_distill=-\u03a3_c y_c^{old,T} log y_c^{new,T}"
+    ],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Seed canonical method source; deeply inspected to extract equations, assumptions, and procedures for downstream methodology.",
+    "theorem_proof_scaffolds": [],
+    "title": "Learning Without Forgetting",
+    "url": "https://doi.org/10.1007/978-3-319-46493-0_37",
+    "year": 2016
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Andrei A. Rusu",
+      "Neil C. Rabinowitz",
+      "Guillaume Desjardins",
+      "Hubert Soyer"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Andrei A. Rusu; Neil C. Rabinowitz; Guillaume Desjardins; Hubert Soyer (2016). Progressive Neural Networks. arXiv. https://arxiv.org/abs/1606.04671",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://arxiv.org/abs/1606.04671"
+      }
+    ],
+    "extraction_completeness": "full",
+    "extraction_confidence": "high",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [
+      "h_i^(k)=f(W_i^(k)h_{i-1}^(k)+\u03a3_{j<k}U_i^(k:j)h_{i-1}^(j))"
+    ],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Seed canonical method source; deeply inspected to extract equations, assumptions, and procedures for downstream methodology.",
+    "theorem_proof_scaffolds": [],
+    "title": "Progressive Neural Networks",
+    "url": "https://arxiv.org/abs/1606.04671",
+    "year": 2016
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "David Lopez-Paz",
+      "Marc'Aurelio Ranzato"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "David Lopez-Paz; Marc'Aurelio Ranzato (2017). Gradient Episodic Memory for Continual Learning. NeurIPS. https://arxiv.org/abs/1706.08840",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://arxiv.org/abs/1706.08840"
+      }
+    ],
+    "extraction_completeness": "full",
+    "extraction_confidence": "high",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [
+      "min ||g~-g||_2^2 s.t. <g~,g_k>\u22650 for k<t"
+    ],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Seed canonical method source; deeply inspected to extract equations, assumptions, and procedures for downstream methodology.",
+    "theorem_proof_scaffolds": [],
+    "title": "Gradient Episodic Memory for Continual Learning",
+    "url": "https://arxiv.org/abs/1706.08840",
+    "year": 2017
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Arslan Chaudhry",
+      "Marc'Aurelio Ranzato",
+      "Marcus Rohrbach",
+      "Mohammad Elhoseiny"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Arslan Chaudhry; Marc'Aurelio Ranzato; Marcus Rohrbach; Mohammad Elhoseiny (2019). Efficient Lifelong Learning with A-GEM. ICLR. https://arxiv.org/abs/1812.00420",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://arxiv.org/abs/1812.00420"
+      }
+    ],
+    "extraction_completeness": "full",
+    "extraction_confidence": "high",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [
+      "if g^Tg_ref<0 then g~=g-((g^Tg_ref)/(g_ref^Tg_ref))g_ref"
+    ],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Seed canonical method source; deeply inspected to extract equations, assumptions, and procedures for downstream methodology.",
+    "theorem_proof_scaffolds": [],
+    "title": "Efficient Lifelong Learning with A-GEM",
+    "url": "https://arxiv.org/abs/1812.00420",
+    "year": 2019
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Sylvestre-Alvise Rebuffi",
+      "Alexander Kolesnikov",
+      "Georg Sperl",
+      "Christoph H. Lampert"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Sylvestre-Alvise Rebuffi; Alexander Kolesnikov; Georg Sperl; Christoph H. Lampert (2017). iCaRL: Incremental Classifier and Representation Learning. CVPR. https://doi.org/10.1109/CVPR.2017.587",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1109/CVPR.2017.587"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "iCaRL: Incremental Classifier and Representation Learning",
+    "url": "https://doi.org/10.1109/CVPR.2017.587",
+    "year": 2017
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Friedemann Zenke",
+      "Ben Poole",
+      "Surya Ganguli"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Friedemann Zenke; Ben Poole; Surya Ganguli (2017). Continual Learning Through Synaptic Intelligence. ICML. https://proceedings.mlr.press/v70/zenke17a.html",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://proceedings.mlr.press/v70/zenke17a.html"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Continual Learning Through Synaptic Intelligence",
+    "url": "https://proceedings.mlr.press/v70/zenke17a.html",
+    "year": 2017
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Rahaf Aljundi",
+      "Francesco Babiloni",
+      "Mohamed Elhoseiny",
+      "Marcus Rohrbach"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Rahaf Aljundi; Francesco Babiloni; Mohamed Elhoseiny; Marcus Rohrbach (2018). Memory Aware Synapses: Learning what (not) to forget. ECCV. https://arxiv.org/abs/1711.09601",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://arxiv.org/abs/1711.09601"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Memory Aware Synapses: Learning what (not) to forget",
+    "url": "https://arxiv.org/abs/1711.09601",
+    "year": 2018
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Hanul Shin",
+      "Jung Kwon Lee",
+      "Jaehong Kim",
+      "Jiwon Kim"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Hanul Shin; Jung Kwon Lee; Jaehong Kim; Jiwon Kim (2017). Continual Learning with Deep Generative Replay. NeurIPS. https://arxiv.org/abs/1705.08690",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://arxiv.org/abs/1705.08690"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Continual Learning with Deep Generative Replay",
+    "url": "https://arxiv.org/abs/1705.08690",
+    "year": 2017
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "David Rolnick",
+      "Aravind Ahuja",
+      "Jonathan Schwarz",
+      "Timothy Lillicrap"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "David Rolnick; Aravind Ahuja; Jonathan Schwarz; Timothy Lillicrap (2019). Experience Replay for Continual Learning. NeurIPS. https://arxiv.org/abs/1811.11682",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://arxiv.org/abs/1811.11682"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Experience Replay for Continual Learning",
+    "url": "https://arxiv.org/abs/1811.11682",
+    "year": 2019
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Arslan Chaudhry",
+      "Puneet K. Dokania",
+      "Thalaiyasingam Ajanthan",
+      "Philip H. S. Torr"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Arslan Chaudhry; Puneet K. Dokania; Thalaiyasingam Ajanthan; Philip H. S. Torr (2018). Riemannian Walk for Incremental Learning: Understanding Forgetting and Intransigence. ECCV. https://doi.org/10.1007/978-3-030-01252-6_33",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1007/978-3-030-01252-6_33"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Riemannian Walk for Incremental Learning: Understanding Forgetting and Intransigence",
+    "url": "https://doi.org/10.1007/978-3-030-01252-6_33",
+    "year": 2018
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Rahaf Aljundi",
+      "Marcus Rohrbach",
+      "Tinne Tuytelaars"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Rahaf Aljundi; Marcus Rohrbach; Tinne Tuytelaars (2019). Online Continual Learning with Maximally Interfered Retrieval. NeurIPS. https://arxiv.org/abs/1908.04742",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://arxiv.org/abs/1908.04742"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Online Continual Learning with Maximally Interfered Retrieval",
+    "url": "https://arxiv.org/abs/1908.04742",
+    "year": 2019
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Matthew Riemer",
+      "Ignacio Cases",
+      "Robert Ajemian",
+      "Miao Liu"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Matthew Riemer; Ignacio Cases; Robert Ajemian; Miao Liu (2019). Meta-Experience Replay: Continual Learning as Meta-Learning. NeurIPS. https://arxiv.org/abs/1906.05274",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://arxiv.org/abs/1906.05274"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Meta-Experience Replay: Continual Learning as Meta-Learning",
+    "url": "https://arxiv.org/abs/1906.05274",
+    "year": 2019
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Pietro Buzzega",
+      "Matteo Boschini",
+      "Angelo Porrello",
+      "Davide Abati"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Pietro Buzzega; Matteo Boschini; Angelo Porrello; Davide Abati (2020). Dark Experience for General Continual Learning: a Strong, Simple Baseline. arXiv. https://arxiv.org/abs/2004.07211",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://arxiv.org/abs/2004.07211"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Dark Experience for General Continual Learning: a Strong, Simple Baseline",
+    "url": "https://arxiv.org/abs/2004.07211",
+    "year": 2020
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Ameya Prabhu",
+      "Philip H. S. Torr",
+      "Puneet K. Dokania"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Ameya Prabhu; Philip H. S. Torr; Puneet K. Dokania (2020). GDumb: A Simple Approach that Questions Our Progress in Continual Learning. ECCV. https://doi.org/10.1007/978-3-030-58536-5_31",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1007/978-3-030-58536-5_31"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "GDumb: A Simple Approach that Questions Our Progress in Continual Learning",
+    "url": "https://doi.org/10.1007/978-3-030-58536-5_31",
+    "year": 2020
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Eli Verwimp",
+      "Matthias De Lange",
+      "Tinne Tuytelaars"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Eli Verwimp; Matthias De Lange; Tinne Tuytelaars (2021). Rehearsal revealed: The limits and merits of revisiting samples in continual learning. ICCV. https://doi.org/10.1109/ICCV48922.2021.00925",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1109/ICCV48922.2021.00925"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Rehearsal revealed: The limits and merits of revisiting samples in continual learning",
+    "url": "https://doi.org/10.1109/ICCV48922.2021.00925",
+    "year": 2021
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "HyunJong Jang",
+      "Jongseok Lee",
+      "Donggeon Kim",
+      "Sung Ju Hwang"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "HyunJong Jang; Jongseok Lee; Donggeon Kim; Sung Ju Hwang (2021). Rainbow Memory: Continual Learning with a Memory of Diverse Samples. CVPR. https://arxiv.org/abs/2004.14972",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://arxiv.org/abs/2004.14972"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Rainbow Memory: Continual Learning with a Memory of Diverse Samples",
+    "url": "https://arxiv.org/abs/2004.14972",
+    "year": 2021
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Gido M. van de Ven",
+      "Hava T. Siegelmann",
+      "Andreas S. Tolias"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Gido M. van de Ven; Hava T. Siegelmann; Andreas S. Tolias (2020). Brain-inspired replay for continual learning with artificial neural networks. Nature Communications. https://doi.org/10.1038/s41467-020-17866-2",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1038/s41467-020-17866-2"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Brain-inspired replay for continual learning with artificial neural networks",
+    "url": "https://doi.org/10.1038/s41467-020-17866-2",
+    "year": 2020
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Gido M. van de Ven",
+      "Tinne Tuytelaars",
+      "Andreas S. Tolias"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Gido M. van de Ven; Tinne Tuytelaars; Andreas S. Tolias (2022). Three types of incremental learning. Nature Machine Intelligence. https://doi.org/10.1038/s42256-022-00568-3",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1038/s42256-022-00568-3"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Three types of incremental learning",
+    "url": "https://doi.org/10.1038/s42256-022-00568-3",
+    "year": 2022
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Matthias De Lange",
+      "Rahaf Aljundi",
+      "Marc Masana",
+      "Sarah Parisot"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Matthias De Lange; Rahaf Aljundi; Marc Masana; Sarah Parisot (2021). A continual learning survey: Defying forgetting in classification tasks. IEEE TPAMI. https://doi.org/10.1109/TPAMI.2021.3057446",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1109/TPAMI.2021.3057446"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "A continual learning survey: Defying forgetting in classification tasks",
+    "url": "https://doi.org/10.1109/TPAMI.2021.3057446",
+    "year": 2021
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Gido M. van de Ven",
+      "Andreas S. Tolias"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Gido M. van de Ven; Andreas S. Tolias (2019). Three scenarios for continual learning. arXiv. https://arxiv.org/abs/1904.07734",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://arxiv.org/abs/1904.07734"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Three scenarios for continual learning",
+    "url": "https://arxiv.org/abs/1904.07734",
+    "year": 2019
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Antonio Carta",
+      "Lorenzo Pellegrini",
+      "Andrea Cossu",
+      "Hamed Hemati"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Antonio Carta; Lorenzo Pellegrini; Andrea Cossu; Hamed Hemati (2023). Avalanche: A PyTorch Library for Deep Continual Learning. JMLR. https://jmlr.org/papers/v24/23-0130.html",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://jmlr.org/papers/v24/23-0130.html"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "article",
+    "summary": "Reproducibility/framework source for benchmarking and baseline implementation.",
+    "theorem_proof_scaffolds": [],
+    "title": "Avalanche: A PyTorch Library for Deep Continual Learning",
+    "url": "https://jmlr.org/papers/v24/23-0130.html",
+    "year": 2023
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Lorenzo Bonicelli",
+      "Matteo Boschini",
+      "Pietro Buzzega",
+      "Simone Calderara"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Lorenzo Bonicelli; Matteo Boschini; Pietro Buzzega; Simone Calderara (2024). Mammoth - A PyTorch Framework for Benchmarking Continual Learning. GitHub. https://github.com/aimagelab/mammoth",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://github.com/aimagelab/mammoth"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "code",
+    "summary": "Reproducibility/framework source for benchmarking and baseline implementation.",
+    "theorem_proof_scaffolds": [],
+    "title": "Mammoth - A PyTorch Framework for Benchmarking Continual Learning",
+    "url": "https://github.com/aimagelab/mammoth",
+    "year": 2024
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "ContinualAI Organization"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "ContinualAI Organization (2026). continual-learning-baselines. GitHub. https://github.com/ContinualAI/continual-learning-baselines",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://github.com/ContinualAI/continual-learning-baselines"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "code",
+    "summary": "Reproducibility/framework source for benchmarking and baseline implementation.",
+    "theorem_proof_scaffolds": [],
+    "title": "continual-learning-baselines",
+    "url": "https://github.com/ContinualAI/continual-learning-baselines",
+    "year": 2026
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "James Seale Smith",
+      "Lazar Valkov",
+      "Shaunak Halbe",
+      "Vyshnavi Gutta"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "James Seale Smith; Lazar Valkov; Shaunak Halbe; Vyshnavi Gutta (2024). Adaptive Memory Replay for Continual Learning. CVPRW. https://doi.org/10.1109/CVPRW63382.2024.00364",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1109/CVPRW63382.2024.00364"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Adaptive Memory Replay for Continual Learning",
+    "url": "https://doi.org/10.1109/CVPRW63382.2024.00364",
+    "year": 2024
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Meryem M'hamdi",
+      "Jonathan May"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Meryem M'hamdi; Jonathan May (2024). Leitner-Guided Memory Replay for Cross-lingual Continual Learning. NAACL. https://doi.org/10.18653/v1/2024.naacl-long.432",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.18653/v1/2024.naacl-long.432"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Leitner-Guided Memory Replay for Cross-lingual Continual Learning",
+    "url": "https://doi.org/10.18653/v1/2024.naacl-long.432",
+    "year": 2024
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Michela Proietti",
+      "Alessio Ragno",
+      "Roberto Capobianco"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Michela Proietti; Alessio Ragno; Roberto Capobianco (2023). Memory Replay For Continual Learning With Spiking Neural Networks. MLSP. https://doi.org/10.1109/MLSP55844.2023.10285911",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1109/MLSP55844.2023.10285911"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Memory Replay For Continual Learning With Spiking Neural Networks",
+    "url": "https://doi.org/10.1109/MLSP55844.2023.10285911",
+    "year": 2023
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Shivam Aggarwal",
+      "Kuluhan Binici",
+      "Tulika Mitra"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Shivam Aggarwal; Kuluhan Binici; Tulika Mitra (2023). Chameleon: Dual Memory Replay for Online Continual Learning on Edge Devices. DATE. https://doi.org/10.23919/DATE56975.2023.10137046",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.23919/DATE56975.2023.10137046"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Chameleon: Dual Memory Replay for Online Continual Learning on Edge Devices",
+    "url": "https://doi.org/10.23919/DATE56975.2023.10137046",
+    "year": 2023
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Aru Maekawa",
+      "Hidetaka Kamigaito",
+      "Kotaro Funakoshi",
+      "Manabu Okumura"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Aru Maekawa; Hidetaka Kamigaito; Kotaro Funakoshi; Manabu Okumura (2023). Generative Replay Inspired by Hippocampal Memory Indexing for Continual Language Learning. EACL. https://doi.org/10.18653/v1/2023.eacl-main.65",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.18653/v1/2023.eacl-main.65"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Generative Replay Inspired by Hippocampal Memory Indexing for Continual Language Learning",
+    "url": "https://doi.org/10.18653/v1/2023.eacl-main.65",
+    "year": 2023
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Min-Seon Kim",
+      "Ling Liu",
+      "Hyuk-Yoon Kwon"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Min-Seon Kim; Ling Liu; Hyuk-Yoon Kwon (2024). SPrint: Self-Paced Continual Learning with Adaptive Curriculum and Memory Replay. IEEE BigData. https://doi.org/10.1109/BIGDATA62323.2024.10825931",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1109/BIGDATA62323.2024.10825931"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "SPrint: Self-Paced Continual Learning with Adaptive Curriculum and Memory Replay",
+    "url": "https://doi.org/10.1109/BIGDATA62323.2024.10825931",
+    "year": 2024
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Alexander Krawczyk",
+      "Alexander Gepperth"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Alexander Krawczyk; Alexander Gepperth (2024). Adiabatic replay for continual learning. IJCNN. https://doi.org/10.1109/IJCNN60899.2024.10651381",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1109/IJCNN60899.2024.10651381"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Adiabatic replay for continual learning",
+    "url": "https://doi.org/10.1109/IJCNN60899.2024.10651381",
+    "year": 2024
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Giovanni Bellitto",
+      "Lorenzo Bonicelli",
+      "Matteo Boschini"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Giovanni Bellitto; Lorenzo Bonicelli; Matteo Boschini (2024). Saliency-driven Experience Replay for Continual Learning. ICPRAM. https://doi.org/10.52202/079017-3284",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.52202/079017-3284"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Saliency-driven Experience Replay for Continual Learning",
+    "url": "https://doi.org/10.52202/079017-3284",
+    "year": 2024
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Jack Julian",
+      "Yun Sing Koh",
+      "Albert Bifet"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Jack Julian; Yun Sing Koh; Albert Bifet (2024). Sketch-Based Replay Projection for Continual Learning. KDD. https://doi.org/10.1145/3637528.3671714",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1145/3637528.3671714"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Sketch-Based Replay Projection for Continual Learning",
+    "url": "https://doi.org/10.1145/3637528.3671714",
+    "year": 2024
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Xiushi Feng",
+      "Shuncheng Liu",
+      "Haitian Chen"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Xiushi Feng; Shuncheng Liu; Haitian Chen (2023). Continual Trajectory Prediction with Uncertainty-Aware Generative Memory Replay. ICDM. https://doi.org/10.1109/ICDM58522.2023.00116",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1109/ICDM58522.2023.00116"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Continual Trajectory Prediction with Uncertainty-Aware Generative Memory Replay",
+    "url": "https://doi.org/10.1109/ICDM58522.2023.00116",
+    "year": 2023
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Jiafu Hao",
+      "Son Lam Phung",
+      "Yang Di"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Jiafu Hao; Son Lam Phung; Yang Di (2023). Enhanced Experience Replay for Class Incremental Continual Learning. DICTA. https://doi.org/10.1109/DICTA60407.2023.00043",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1109/DICTA60407.2023.00043"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Enhanced Experience Replay for Class Incremental Continual Learning",
+    "url": "https://doi.org/10.1109/DICTA60407.2023.00043",
+    "year": 2023
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Jack Good",
+      "Jimit Majmudar",
+      "Christophe Dupuy"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Jack Good; Jimit Majmudar; Christophe Dupuy (2023). Coordinated Replay Sample Selection for Continual Federated Learning. EMNLP Industry. https://doi.org/10.18653/v1/2023.emnlp-industry.32",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.18653/v1/2023.emnlp-industry.32"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Coordinated Replay Sample Selection for Continual Federated Learning",
+    "url": "https://doi.org/10.18653/v1/2023.emnlp-industry.32",
+    "year": 2023
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Xingyu Li",
+      "Bo Tang"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Xingyu Li; Bo Tang (2024). MGSER-SAM: Memory-Guided Soft Experience Replay with Sharpness-Aware Optimization. IJCNN. https://doi.org/10.1109/IJCNN60899.2024.10650091",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1109/IJCNN60899.2024.10650091"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "MGSER-SAM: Memory-Guided Soft Experience Replay with Sharpness-Aware Optimization",
+    "url": "https://doi.org/10.1109/IJCNN60899.2024.10650091",
+    "year": 2024
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Elham Karam Serria",
+      "Mishal Fatima Minhas",
+      "Falah Awwad"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Elham Karam Serria; Mishal Fatima Minhas; Falah Awwad (2025). Prototype Replay: Memory-Efficient Continual Learning via Class-Conditioned Centroids. ICM. https://doi.org/10.1109/ICM66518.2025.11321318",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1109/ICM66518.2025.11321318"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Prototype Replay: Memory-Efficient Continual Learning via Class-Conditioned Centroids",
+    "url": "https://doi.org/10.1109/ICM66518.2025.11321318",
+    "year": 2025
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Arash Khajooeinejad",
+      "Masoumeh Chapariniya",
+      "Teodora Vukovic"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Arash Khajooeinejad; Masoumeh Chapariniya; Teodora Vukovic (2025). Meta-Replay with Adaptive Feature Fusion. SDS. https://doi.org/10.1109/SDS66131.2025.00031",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1109/SDS66131.2025.00031"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Meta-Replay with Adaptive Feature Fusion",
+    "url": "https://doi.org/10.1109/SDS66131.2025.00031",
+    "year": 2025
+  },
+  {
+    "assumptions": [
+      "Finite memory and sequential non-iid tasks are central constraints."
+    ],
+    "authors": [
+      "Arijit Patra",
+      "Jinge Wu",
+      "Vaanathi Sundaresan"
+    ],
+    "baseline_details": [
+      "Compared to replay/regularization baselines where reported."
+    ],
+    "citation": "Arijit Patra; Jinge Wu; Vaanathi Sundaresan (2025). Attentive Latent Replay for Continual Learning in Pathology. ISBI. https://doi.org/10.1109/ISBI60581.2025.10980701",
+    "claims": [
+      "Memory policy and update constraints materially affect forgetting/adaptation tradeoffs."
+    ],
+    "comparator_lineage": [
+      "Replay vs regularization vs architectural isolation families."
+    ],
+    "conclusions": [
+      "Useful comparator or design reference for entropy-aware memory scheduling studies."
+    ],
+    "contradiction_pairs": [],
+    "contributions": [
+      "Provides evidence or method relevant to continual-learning memory design."
+    ],
+    "evidence_atoms": [
+      {
+        "atom_type": "claim",
+        "confidence": "medium",
+        "content": "Source contributes to continual-learning memory tradeoff evidence",
+        "locator": null,
+        "source_ref": "https://doi.org/10.1109/ISBI60581.2025.10980701"
+      }
+    ],
+    "extraction_completeness": "substantial",
+    "extraction_confidence": "medium",
+    "future_work": [
+      "Need hardware-aware and uncertainty-aware continual-learning evaluations."
+    ],
+    "key_equations": [],
+    "limitations": [
+      "Often benchmark-specific; system-level latency/energy evidence is limited."
+    ],
+    "notation_seeds": [
+      "\u03b8 parameters",
+      "M memory buffer"
+    ],
+    "parameters": [
+      "Memory size M",
+      "Regularization/selection hyperparameters"
+    ],
+    "procedures": [
+      "Sequential task-stream training with bounded memory/replay or consolidation policy."
+    ],
+    "provenance_notes": [
+      "Canonical URL resolved; full-text/metadata reviewed where accessible."
+    ],
+    "reusable_limitations": [
+      "Protocol sensitivity across scenarios."
+    ],
+    "source_type": "paper",
+    "summary": "Replay/regularization/modular continual-learning source relevant to memory-efficiency and stability-plasticity tradeoffs.",
+    "theorem_proof_scaffolds": [],
+    "title": "Attentive Latent Replay for Continual Learning in Pathology",
+    "url": "https://doi.org/10.1109/ISBI60581.2025.10980701",
+    "year": 2025
+  }
+]

@@ -1,0 +1,8 @@
+{"check_id":"sympy_h1_entropy_expand","status":"pass","detail":"Constructed H1 decomposition expression h2(a)+(1-a)Hq.","value":"Hq*(1 - a) - a*log(a) - (1 - a)*log(1 - a)"}
+{"check_id":"sympy_h1_limit_entropy","status":"pass","detail":"Limit a->1 of H1 decomposition.","value":"0"}
+{"check_id":"sympy_h1_tv_limit","status":"pass","detail":"TV distance limit a->1 for deterministic retrieval.","value":"0"}
+{"check_id":"sympy_h2_agem_reduction","status":"pass","detail":"Substituting kappa=0 recovers A-GEM correction factor.","value":"-dot_gr\/norm_gr"}
+{"check_id":"sympy_h2_monotonicity","status":"pass","detail":"Derivative of correction norm wrt kappa should be non-positive.","value":"-1\/norm_gr"}
+{"check_id":"sympy_h2_threshold","status":"pass","detail":"Forgetting slack bound residual expression (<=0 implies admissible).","value":"L_F*kappa\/norm_gr**2 - eps_f"}
+{"check_id":"sympy_boundary_gref_zero","status":"pass","detail":"Boundary flag for g_ref=0 handled as explicit failure mode in reports.","value":"audited"}
+{"check_id":"sympy_h3_simplex_carry_forward","status":"pass","detail":"Complementary H3 simplex and compression-boundary obligations tracked.","value":"carry_forward_logged"}

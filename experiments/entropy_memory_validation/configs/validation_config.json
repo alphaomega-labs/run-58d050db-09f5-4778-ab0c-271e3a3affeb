@@ -1,0 +1,128 @@
+{
+  "experiment_id": "entropy_memory_validation",
+  "methodology_emphasis": "hybrid",
+  "seeds": [
+    11,
+    23,
+    37,
+    47,
+    59
+  ],
+  "claims": {
+    "hm_cf_1": {
+      "title": "Entropy-aware scheduling improves Pareto tradeoff vs static ER",
+      "datasets": [
+        "split_cifar100",
+        "split_tinyimagenet",
+        "permuted_mnist"
+      ],
+      "baselines": [
+        "ER",
+        "EWC",
+        "LwF",
+        "A-GEM",
+        "DER++",
+        "GDumb"
+      ],
+      "metrics": [
+        "frontier_gain",
+        "retention_plasticity_composite",
+        "latency_p95_ms",
+        "energy_j_per_update"
+      ]
+    },
+    "hm_cf_2": {
+      "title": "Entropy-conditioned slack improves forgetting/overhead crossover vs A-GEM",
+      "datasets": [
+        "split_cifar100",
+        "split_tinyimagenet",
+        "core50_nicv2_391"
+      ],
+      "baselines": [
+        "A-GEM",
+        "GEM",
+        "ER",
+        "DER++",
+        "EWC",
+        "LwF"
+      ],
+      "metrics": [
+        "forgetting_delta_vs_agem",
+        "projection_time_share",
+        "constraint_violation_rate",
+        "latency_p95_ms"
+      ]
+    },
+    "hm_cf_3": {
+      "title": "Adaptive memory mixture improves efficiency with explicit collapse boundaries",
+      "datasets": [
+        "split_cifar100",
+        "split_tinyimagenet",
+        "core50_nicv2_391"
+      ],
+      "baselines": [
+        "ER",
+        "DER++",
+        "GDumb",
+        "DGR",
+        "A-GEM",
+        "PrototypeReplay"
+      ],
+      "metrics": [
+        "retention_per_byte",
+        "retention_per_joule",
+        "latency_p95_ms",
+        "drift_score"
+      ]
+    }
+  },
+  "sweeps": {
+    "entropy_tau": [
+      0.1,
+      0.25,
+      0.4,
+      0.55
+    ],
+    "kappa": [
+      0.0,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "compression_ratio": [
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "drift_magnitude": [
+      "none",
+      "moderate",
+      "abrupt"
+    ]
+  },
+  "uncertainty": {
+    "bootstrap_samples": 500,
+    "confidence_level": 0.95,
+    "rope_forgetting_delta_pp": 1.0
+  },
+  "assumption_audit": {
+    "A1": "Exact decomposition q_t(i_t*)=0 is checked via entropy decomposition and boundary-tag checks.",
+    "A2": "Deterministic retrieval limit is checked in symbolic limit tests.",
+    "A3": "Latency/energy measurability is checked through protocol-compliance metrics.",
+    "A4": "Matched memory-budget parity is checked in protocol lock audits.",
+    "B1": "Nonzero reference-gradient requirement is checked via explicit boundary flagging.",
+    "B2": "Monotone nonnegative slack behavior is checked via symbolic monotonicity tests.",
+    "B3": "Forgetting-sensitivity bound with L_F is currently conditional and requires empirical calibration.",
+    "B4": "Comparator protocol parity is enforced in matched-budget compliance checks."
+  },
+  "pending_closure": {
+    "real_data_sweeps": [
+      "split_cifar100",
+      "split_tinyimagenet",
+      "core50_nicv2_391"
+    ],
+    "lf_calibration": "required",
+    "notes": "Run the same seeds and baselines with dataset loaders and refresh theorem-boundary interpretation from measured intervals."
+  }
+}

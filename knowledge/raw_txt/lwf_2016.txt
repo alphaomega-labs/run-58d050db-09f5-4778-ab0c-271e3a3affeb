@@ -1,0 +1,1256 @@
+1
+
+Learning without Forgetting
+Zhizhong Li, Derek Hoiem, Member, IEEE
+
+arXiv:1606.09282v3 [cs.CV] 14 Feb 2017
+
+Abstract—When building a unified vision system or gradually adding new capabilities to a system, the usual assumption is that training
+data for all tasks is always available. However, as the number of tasks grows, storing and retraining on such data becomes infeasible. A
+new problem arises where we add new capabilities to a Convolutional Neural Network (CNN), but the training data for its existing
+capabilities are unavailable. We propose our Learning without Forgetting method, which uses only new task data to train the network
+while preserving the original capabilities. Our method performs favorably compared to commonly used feature extraction and
+fine-tuning adaption techniques and performs similarly to multitask learning that uses original task data we assume unavailable. A
+more surprising observation is that Learning without Forgetting may be able to replace fine-tuning with similar old and new task
+datasets for improved new task performance.
+Index Terms—Convolutional Neural Networks, Transfer Learning, Multi-task Learning, Deep Learning, Visual Recognition
+
+F
+
+1
+
+I NTRODUCTION
+
+M
+
+ANY practical vision applications require learning
+new visual capabilities while maintaining performance on existing ones. For example, a robot may be
+delivered to someone’s house with a set of default object
+recognition capabilities, but new site-specific object models
+need to be added. Or for construction safety, a system can
+identify whether a worker is wearing a safety vest or hard
+hat, but a superintendent may wish to add the ability to
+detect improper footware. Ideally, the new tasks could be
+learned while sharing parameters from old ones, without
+suffering from Catastrophic Forgetting [1], [2] (degrading
+performance on old tasks) or having access to the old
+training data. Legacy data may be unrecorded, proprietary,
+or simply too cumbersome to use in training a new task.
+This problem is similar in spirit to transfer, multitask, and
+lifelong learning.
+We aim at developing a simple but effective strategy on a
+variety of image classification problems with Convolutional
+Neural Network (CNN) classifiers. In our setting, a CNN
+has a set of shared parameters θs (e.g., five convolutional
+layers and two fully connected layers for AlexNet [3] architecture), task-specific parameters for previously learned
+tasks θo (e.g., the output layer for ImageNet [4] classification
+and corresponding weights), and randomly initialized taskspecific parameters for new tasks θn (e.g., scene classifiers).
+It is useful to think of θo and θn as classifiers that operate
+on features parameterized by θs . Currently, there are three
+common approaches (Figures 1, 2) to learning θn while
+benefiting from previously learned θs :
+Feature Extraction (e.g., [5]): θs and θo are unchanged,
+and the outputs of one or more layers are used as features
+for the new task in training θn .
+Fine-tuning (e.g., [6]): θs and θn are optimized for the
+new task, while θo is fixed. A low learning rate is typically
+used to prevent large drift in θs . Potentially, the original
+
+•
+
+Z. Li and D. Hoeim are with the Department of Computer Science,
+University of Illinois, Urbana Champaign, IL, 61801.
+E-mail: {zli115,dhoiem}@illinois.edu
+
+network could be duplicated and fine-tuned for each new
+task to create a set of specialized networks.
+It is also possible to use a variation of fine-tuning where
+part of θs – the convolutional layers – are frozen to prevent
+overfitting, and only top fully connected layers are finetuned. This can be seen as a compromise between finetuning and feature extraction. In this work we call this
+method Fine-tuning FC where FC stands for fully connected.
+Joint Training (e.g., [7]): All parameters θs , θo , θn are
+jointly optimized, for example by interleaving samples from
+each task. This method’s performance may be seen as an
+upper bound of what our proposed method can achieve.
+Each of these strategies has a major drawback. Feature
+extraction typically underperforms on the new task because
+the shared parameters fail to represent some information
+that is discriminative for the new task. Fine-tuning degrades
+performance on previously learned tasks because the shared
+parameters change without new guidance for the original
+task-specific prediction parameters. Duplicating and finetuning for each task results in linearly increasing test time
+as new tasks are added, rather than sharing computation
+for shared parameters. Fine-tuning FC, as we show in our
+experiments, still degrades performance on the new task.
+Joint training becomes increasingly cumbersome in training
+as more tasks are learned and is not possible if the training
+data for previously learned tasks is unavailable.
+Besides these commonly used approaches, methods [8],
+[9] have emerged that can continually add new prediction
+tasks by adapting shared parameters without access to training data for previously learned tasks. (See Section 2)
+In this paper, we expand on our previous work [10],
+Learning without Forgetting (LwF). Using only examples
+for the new task, we optimize both for high accuracy for the
+new task and for preservation of responses on the existing
+tasks from the original network. Our method is similar
+to joint training, except that our method does not need
+the old task’s images and labels. Clearly, if the network is
+preserved such that θo produces exactly the same outputs
+on all relevant images, the old task accuracy will be the
+
+2
+
+Fig. 1. We wish to add new prediction tasks to an existing CNN vision system without requiring access to the training data for existing tasks. This
+table shows relative advantages of our method compared to commonly used methods.
+
+new task performance
+original task performance
+training efficiency
+testing efficiency
+storage requirement
+requires previous task data
+
+Fine
+Tuning
+
+Duplicating and
+Fine Tuning
+
+Feature
+Extraction
+
+Joint
+Training
+
+Learning without
+Forgetting
+
+good
+X bad
+fast
+fast
+medium
+no
+
+good
+good
+fast
+X slow
+X large
+no
+
+X medium
+good
+fast
+fast
+medium
+no
+
+best
+good
+X slow
+fast
+X large
+X yes
+
+Xbest
+Xgood
+Xfast
+Xfast
+Xmedium
+Xno
+
+same as the original network. In practice, the images for the
+new task may provide a poor sampling of the original task
+domain, but our experiments show that preserving outputs
+on these examples is still an effective strategy to preserve
+performance on the old task and also has an unexpected
+benefit of acting as a regularizer to improve performance
+on the new task. Our Learning without Forgetting approach
+has several advantages:
+(1) Classification performance: Learning without Forgetting outperforms feature extraction and, more surprisingly, fine-tuning on the new task while greatly
+outperforming using fine-tuned parameters θs on the
+old task. Our method also generally perform better in
+experiments than recent alternatives [8], [9].
+(2) Computational efficiency: Training time is faster than
+joint training and only slightly slower than fine-tuning,
+and test time is faster than if one uses multiple finetuned networks for different tasks.
+(3) Simplicity in deployment: Once a task is learned, the
+training data does not need to be retained or reapplied
+to preserve performance in the adapting network.
+Compared to our previous work [10], we conduct more
+extensive experiments. We compare to additional methods
+– fine-tune FC, a commonly used baseline, and Less Forgetting Learning, a recently proposed method. We experiment
+on adjusting the balance between old-new task losses, providing a more thorough and intuitive comparison of related
+methods (Figure 7). We switch from the obsolete Places2 to a
+newer Places365-standard dataset. We perform stricter, more
+careful hyperparameter selection process, which slightly
+changed our results. We also include more detailed explanation of our method. Finally, we perform an experiment on
+application to video object tracking in Appendix A.
+
+2
+
+R ELATED WORK
+
+Multi-task learning, transfer learning, and related methods
+have a long history. In brief, our Learning without Forgetting approach could be seen as a combination of Distillation
+Networks [11] and fine-tuning [6]. Fine-tuning initializes
+with parameters from an existing network trained on a
+related data-rich problem and finds a new local minimum
+by optimizing parameters for a new task with a low learning
+rate. The idea of Distillation Networks is to learn parameters
+in a simpler network that produce the same outputs as a
+more complex ensemble of networks either on the original
+training set or a large unlabeled set of data. Our approach
+differs in that we solve for a set of parameters that works
+
+well on both old and new tasks using the same data to
+supervise learning of the new tasks and to provide unsupervised output guidance on the old tasks.
+2.1
+
+Compared methods
+
+Feature Extraction [5], [12] uses a pre-trained deep CNN to
+compute features for an image. The extracted features are
+the activations of one layer (usually the last hidden layer) or
+multiple layers given the image. Classifiers trained on these
+features can achieve competitive results, sometimes outperforming human-engineered features [5]. Further studies [13]
+show how hyper-parameters, e.g. original network structure, should be selected for better performance. Feature
+extraction does not modify the original network and allows
+new tasks to benefit from complex features learned from
+previous tasks. However, these features are not specialized
+for the new task and can often be improved by fine-tuning.
+Fine-tuning [6] modifies the parameters of an existing
+CNN to train a new task. The output layer is extended with
+randomly intialized weights for the new task, and a small
+learning rate is used to tune all parameters from their original values to minimize the loss on the new task. Sometimes,
+part of the network is frozen (e.g. the convolutional layers)
+to prevent overfitting. Using appropriate hyper-parameters
+for training, the resulting model often outperforms feature
+extraction [6], [13] or learning from a randomly initialized
+network [14], [15]. Fine-tuning adapts the shared parameters
+θs to make them more discriminative for the new task, and
+the low learning rate is an indirect mechanism to preserve
+some of the representational structure learned in the original
+tasks. Our method provides a more direct way to preserve
+representations that are important for the original task,
+improving both original and new task performance relative
+to fine-tuning in most experiments.
+Multitask learning (e.g., [7]) aims to improve all tasks
+simultaneously by combining the common knowledge from
+all tasks. Each task provides extra training data for the parameters that are shared or constrained, serving as a form of
+regularization for the other tasks [16]. For neural networks,
+Caruana [7] gives a detailed study of multi-task learning.
+Usually the bottom layers of the network are shared, while
+the top layers are task-specific. Multitask learning requires
+data from all tasks to be present, while our method requires
+only data for the new tasks.
+Adding new nodes to each network layer is a way
+to preserve the original network parameters while learning new discriminative features. For example, Terekhov et
+
+3
+
+(a) Original Model
+random initialize + train
+fine-tune
+unchanged
+
+(old task 1)
+…
+
+…
+
+(test image)
+
+(old task 𝑚)
+
+𝜃𝑠
+
+𝜃𝑜
+
+(b) Fine-tuning
+
+(c) Feature Extraction
+
+Input:
+
+Input:
+new task
+image
+
+…
+
+Target:
+
+…
+
+…
+
+new task
+image
+
+Target:
+
+…
+
+new task
+ground truth
+
+(d) Joint Training
+
+(e) Learning without Forgetting
+
+Input:
+
+Target:
+
+new task
+ground truth
+
+Input:
+
+new task
+image
+
+Target:
+
+…
+
+…
+
+old tasks’
+ground truth
+
+…
+
+image for
+each task
+
+new task
+ground truth
+
+…
+
+model (a)’s
+response for
+old tasks
+new task
+ground truth
+
+Fig. 2. Illustration for our method (e) and methods we compare to (b-d). Images and labels used in training are shown. Data for different tasks are
+used in alternation in joint training.
+
+al. [17] propose Deep Block-Modular Neural Networks for
+fully-connected neural networks, and Rusu et al. [18] propose Progressive Neural Networks for reinforcement learning. Parameters for the original network are untouched, and
+newly added nodes are fully connected to the layer beneath
+them. These methods has the downside of substantially
+expanding the number of parameters in the network, and
+can underperform [17] both fine-tuning and feature extraction if insufficient training data is available to learn the
+new parameters, since they require a substantial number of
+parameters to be trained from scratch. We experiment with
+expanding the fully connected layers of original network
+but find that the expansion does not provide an improvement on our original approach.
+2.2 Topically relevant methods
+Our work also relates to methods that transfer knowledge
+between networks. Hinton et al. [11] propose Knowledge
+Distillation, where knowledge is transferred from a large
+network or a network assembly to a smaller network for
+efficient deployment. The smaller network is trained using a
+modified cross-entropy loss (further described in Sec. 3) that
+encourages both large and small responses of the original
+and new network to be similar. Romero et al. [19] builds
+on this work to transfer to a deeper network by applying
+extra guidance on the middle layer. Chen et al. [20] proposes
+the Net2Net method that immediately generates a deeper,
+wider network that is functionally equivalent to an existing one. This technique can quickly initialize networks for
+
+faster hyper-parameter exploration. These methods aim to
+produce a differently structured network that approximates
+the original network, while we aim to find new parameters
+for the original network structure (θs , θo ) that approximate
+the original outputs while tuning shared parameters θs for
+new tasks.
+Feature extraction and fine-tuning are special cases of
+Domain Adaptation (when old and new tasks are the same)
+or Transfer Learning (different tasks). These are different
+from multitask learning in that tasks are not simultaneously
+optimized. Transfer Learning uses knowledge from one
+task to help another, as surveyed by Pan et al. [21]. The
+Deep Adaption Network by Long et al. [22] matches the
+RKHS embedding of the deep representation of both source
+and target tasks to reduce domain bias. Another similar
+domain adaptation method is by Tzeng et al. [23], which
+encourages the shared deep representation to be indistinguishable across domains. This method also uses knowledge
+distillation, but to help train the new domain instead of
+preserving the old task. Domain adaptation and transfer
+learning require that at least unlabeled data is present for
+both task domains. In contrast, we are interested in the
+case when training data for the original tasks (i.e. source
+domains) are not available.
+Methods that integrate knowledge over time, e.g. Lifelong Learning [24] and Never Ending Learning [25], are also
+related. Lifelong learning focuses on flexibly adding new
+tasks while transferring knowledge between tasks. Never
+Ending Learning focuses on building diverse knowledge
+
+4
+
+and experience (e.g. by reading the web every day). Though
+topically related to our work, these methods do not provide
+a way to preserve performance on existing tasks without the
+original training data. Ruvolo et al. [26] describe a method
+to efficiently add new tasks to a multitask system, cotraining all tasks while using only new task data. However,
+the method assumes that weights for all classifiers and
+regression models can be linearly decomposed into a set
+of bases. In contrast with our method, the algorithm applies
+only to logistic or linear regression on engineered features,
+and these features cannot be made task-specific, e.g. by finetuning.
+2.3
+
+Concurrently developed methods
+
+Concurrent with our previous work [10], two methods have
+been proposed for continually add and integrate new tasks
+without using previous tasks’ data.
+A-LTM [8], developed independently, is nearly identical
+in method but has very different experiments and conclusions. The main differences of method are in the weight
+decay regularization used for training and the warm-up step
+that we use prior to full fine-tuning.
+However, we use large datasets to train our initial network (e.g. ImageNet) and then extend to new tasks from
+smaller datasets (e.g. PASCAL VOC), while A-LTM uses
+small datasets for the old task and large datasets for the new
+task. The experiments in A-LTM [8] find much larger loss
+due to fine-tuning than we do, and the paper concludes that
+maintaining the data from the original task is necessary to
+maintain performance. Our experiments, in contrast, show
+that we can maintain good performance for the old task
+while performing as well or sometimes better than finetuning for the new task, without access to original task data.
+We believe the main difference is the choice of old-task
+new-task pairs and that we observe less of a drop in oldtask performance from fine-tuning due to the choice (and in
+part to the warm-up step; see Table 2(b)). We believe that
+our experiments, which start from a well-trained network
+and add tasks with less training data available, are better
+motivated from a practical perspective.
+Less Forgetting Learning [9] is also a similar method,
+which preserves the old task performance by discouraging the shared representation to change. This method argues that the task-specific decision boundaries should not
+change, and keeps the old task’s final layer unchanged,
+while our method discourages the old task output to change,
+and jointly optimizes both the shared representation and the
+final layer. We empirically show that our method outperforms Less Forgetting Learning on the new task.
+
+3
+
+L EARNING WITHOUT FORGETTING
+
+Given a CNN with shared parameters θs and task-specific
+parameters θo (Fig. 2(a)), our goal is to add task-specific
+parameters θn for a new task and to learn parameters that
+work well on old and new tasks, using images and labels
+from only the new task (i.e., without using data from existing
+tasks). Our algorithm is outlined in Fig. 3, and the network
+structure illustrated in Fig. 2(e).
+First, we record responses yo on each new task image
+from the original network for outputs on the old tasks
+
+(defined by θs and θo ). Our experiments involve classification, so the responses are the set of label probabilities for
+each training image. Nodes for each new class are added
+to the output layer, fully connected to the layer beneath,
+with randomly initialized weights θn . The number of new
+parameters is equal to the number of new classes times the
+number of nodes in the last shared layer, typically a very
+small percent of the total number of parameters. In our
+experiments (Sec. 4.2), we also compare alternate ways of
+modifying the network for the new task.
+Next, we train the network to minimize loss for all tasks
+and regularization R using stochastic gradient descent. The
+regularization R corresponds to a simple weight decay of
+0.0005. When training, we first freeze θs and θo and train
+θn to convergence (warm-up step). Then, we jointly train
+all weights θs , θo , and θn until convergence (joint-optimize
+step). The warm-up step greatly enhances fine-tuning’s oldtask performance, but is not so crucial to either our method
+or the compared Less Forgetting Learning (see Table 2(b)).
+We still adopt this technique in Learning without Forgetting
+(as well as most compared methods) for the slight enhancement and a fair comparison.
+For simplicity, we denote the loss functions, outputs, and
+ground truth for single examples. The total loss is averaged
+over all images in a batch in training. For new tasks, the
+loss encourages predictions ŷn to be consistent with the
+ground truth yn . The tasks in our experiments are multiclass
+classification, so we use the common [3], [27] multinomial
+logistic loss:
+
+Lnew (yn , ŷn ) = −yn · log ŷn
+
+(1)
+
+where ŷn is the softmax output of the network and yn is
+the one-hot ground truth label vector. If there are multiple
+new tasks, or if the task is multi-label classification where
+we make true/false predictions for each label, we take the
+sum of losses across the new tasks and the labels.
+For each original task, we want the output probabilities
+for each image to be close to the recorded output from the
+original network. We use the Knowledge Distillation loss,
+which was found by Hinton et al. [11] to work well for
+encouraging the outputs of one network to approximate the
+outputs of another. This is a modified cross-entropy loss that
+increases the weight for smaller probabilities:
+
+Lold (yo , ŷo ) = −H(yo0 , ŷo0 )
+=−
+
+l
+X
+
+(2)
+
+yo0(i) log ŷo0(i)
+
+(3)
+
+i=1
+0(i)
+
+0(i)
+
+where l is the number of labels and yo , ŷo are the
+(i)
+modified versions of recorded and current probabilities yo ,
+(i)
+ŷo :
+(i)
+
+(yo )1/T
+yo0(i) = P (j)
+,
+1/T
+j (yo )
+
+(i)
+
+(ŷo )1/T
+ŷo0(i) = P (j)
+.
+1/T
+j (ŷo )
+
+(4)
+
+If there are multiple old tasks, or if an old task is multi-label
+classification, we take the sum of the loss for each old task
+and label. Hinton et al. [11] suggest that setting T > 1,
+which increases the weight of smaller logit values and
+encourages the network to better encode similarities among
+classes. We use T = 2 according to a grid search on a held
+
+5
+
+L EARNING W ITHOUT F ORGETTING:
+Start with:
+θs : shared parameters
+θo : task specific parameters for each old task
+Xn , Yn : training data and ground truth on the new task
+Initialize:
+Yo ← C NN(Xn , θs , θo ) // compute output of old tasks for new data
+θn ←R AND I NIT(|θn |) // randomly initialize new parameters
+Train:
+Define Ŷo ≡ C NN(Xn , θ̂s , θ̂o ) // old task output
+Define Ŷn ≡ C NN(Xn, θ̂s , θ̂n ) // new task output
+
+θs∗ , θo∗ , θn∗ ← argmin λo Lold (Yo , Ŷo ) + Lnew (Yn , Ŷn ) + R(θ̂s , θ̂o , θ̂n )
+θ̂s ,θ̂o ,θ̂n
+
+Fig. 3. Procedure for Learning without Forgetting.
+
+out set, which aligns with the authors’ recommendations.
+In experiments, use of knowledge distillation loss leads to a
+slightly better but very similar performance to other reasonable losses. Therefore, it is important to constrain outputs
+for original tasks to be similar to the original network, but
+the similarity measure is not crucial.
+
+λo is a loss balance weight, set to 1 for most our experiments. Making λ larger will favor the old task performance
+over the new task’s, so we can obtain a old-task-new-task
+performance line by changing λo . (Figure 7)
+Relationship to joint training. As mentioned before, the
+main difference between joint training and our method is
+the need for the old dataset. Joint training uses the old task’s
+images and labels in training, while Learning without Forgetting no longer uses them, and instead uses the new task
+images Xn and the recorded responses Yo as substitutes.
+This eliminates the need to require and store the old dataset,
+brings us the benefit of joint optimization of the shared θs ,
+and also saves computation since the images Xn only has
+to pass through the shared layers once for both the new
+task and the old task. However, the distribution of images
+from these tasks may be very different, and this substitution may potentially decrease performance. Therefore, joint
+training’s performance may be seen as an upper-bound for
+our method.
+Efficiency comparison. The most computationally expensive part of using the neural network is evaluating or backpropagating through the shared parameters θs , especially
+the convolutional layers. For training, feature extraction is
+the fastest because only the new task parameters are tuned.
+LwF is slightly slower than fine-tuning because it needs
+to back-propagate through θo for old tasks but needs to
+evaluate and back-propagate through θs only once. Joint
+training is the slowest, because different images are used
+for different tasks, and each task requires separate backpropagation through the shared parameters.
+All methods take approximately the same amount of
+time to evaluate a test image. However, duplicating the
+network and fine-tuning for each task takes m times as long
+to evaluate, where m is the total number of tasks.
+
+3.1
+
+Implementation details
+
+We use MatConvNet [28] to train our networks using
+stochastic gradient descent with momentum of 0.9 and
+dropout enabled in the fully connected layers. The data
+normalization (mean subtraction) of the original task is used
+for the new task. The resizing follows the implementation
+of the original network, which is 256 × 256 for AlexNet and
+256 pixels in the shortest edge with aspect ratio preserved
+for VGG. We randomly jitter the training data by taking
+random fixed-size crops of the resized images with offset
+on a 5 × 5 grid, randomly mirroring the crop, and adding
+variance to the RGB values like in AlexNet [3]. This data
+augmentation is applied to feature extraction too.
+When training networks, we follow the standard practices for fine-tuning existing networks. For random initialization of θn , we use Xavier [29] initialization. We use a
+learning rate much smaller than when training the original
+network (0.1 ∼ 0.02 times the original rate). The learning
+rates are selected to maximize new task performance with
+a reasonable number of epochs. For each scenario, the same
+learning rate are shared by all methods except feature extraction, which uses 5× the learning rate due to its small
+number of parameters.
+We choose the number of epochs for both the warmup step and the joint-optimize step based on validation on
+the held-out set. We look at only the new task performance
+during validation. Therefore our selected hyperparameter
+favors the new task more. The compared methods converge
+at similar speeds, so we used the same number of epochs for
+each method for fair comparison; however, the convergence
+speed heavily depend on the original network and the task
+pair, and we validate for the number of epoch separately
+for each scenario. We perform stricter validation than in our
+previous work [10], and the number of epochs is generally
+longer for each scenario. One exception is ImageNet→Scene
+where we observe overfitting and have to shorten the training for feature extraction. We lower the learning rate once
+by 10× at the epoch when the held out accuracy plateaus.
+To make a fair comparison, the intermediate network
+trained using our method (after the warm-up step) is used
+as a starting point for joint training and Fine Tuning, since
+this may speed up training convergence. In other words,
+for each run of our experiment, we first freeze θs , θo and
+train θn , and use the resulting parameters to initialize our
+method, joint training and fine-tuning. Feature extraction is
+
+6
+
+trained separately because does not share the same network
+structure as our method.
+For the feature extraction baseline, instead of extracting
+features at the last hidden layer of the original network (at
+the top of θs ), we freeze the shared parameters θs , disable
+the dropout layers, and add a two-layer network with 4096
+nodes in the hidden layer on top of it. This has the same
+effect of training a 2-layer network on the extracted features.
+For joint training, loss for one task’s output nodes is applied
+to only its own training images. The same number of images
+are subsampled for every task in each epoch to balance their
+loss, and we interleave batches of different tasks for gradient
+descent.
+
+4
+
+E XPERIMENTS
+
+Our experiments are designed to evaluate whether Learning
+without Forgetting (LwF) is an effective method to learn a
+new task while preserving performance on old tasks. We
+compare to common approaches of feature extraction, finetuning, and fine-tuning FC, and also Less Forgetting Learning
+(LFL) [9]. These methods leverage an existing network for
+a new task without requiring training data for the original
+tasks. Feature extraction maintains the exact performance
+on the original task. We also compare to joint training
+(sometimes called multitask learning) as an upper-bound
+on possible old task performance, since joint training uses
+images and labels for original and new tasks, while LwF
+uses only images and labels for the new tasks.
+We experiment on a variety of image classification problems with varying degrees of inter-task similarity. For the
+original (“old”) task, we consider the ILSVRC 2012 subset
+of ImageNet [4] and the Places365-standard [30] dataset. Note
+that our previous work used Places2, a taster challenge in
+ILSVRC 2015 [4] and an earlier version of Places365, but
+the dataset was deprecated after our publication. ImageNet
+has 1,000 object category classes and more than 1,000,000
+training images. Places365 has 365 scene classes and ∼
+1, 600, 000 training images. We use these large datasets also
+because we assume we start from a well-trained network,
+which implies a large-scale dataset. For the new tasks,
+we consider PASCAL VOC 2012 image classification [31]
+(“VOC”), Caltech-UCSD Birds-200-2011 fine-grained classification [32] (“CUB”), and MIT indoor scene classification [33]
+(“Scenes”). These datasets have a moderate number of images for training: 5,717 for VOC; 5,994 for CUB; and 5,360 for
+Scenes. Among these, VOC is very similar to ImageNet, as
+subcategories of its labels can be found in ImageNet classes.
+MIT indoor scene dataset is in turn similar to Places365.
+CUB is dissimilar to both, since it includes only birds and
+requires capturing the fine details of the image to make a
+valid prediction. In one experiment, we use MNIST [34]
+as the new task expecting our method to underperform,
+since the hand-written characters are completely unrelated
+to ImageNet classes.
+We mainly use the AlexNet [3] network structure because it is fast to train and well-studied by the community [6], [13], [15]. We also verify that similar results hold
+using 16-layer VGGnet [27] on a smaller set of experiments.
+For both network structures, the final layer (fc8) is treated
+as task-specific, and the rest are shared (θs ) unless otherwise
+
+specified. The original networks pre-trained on ImageNet
+and Places365-standard are obtained from public online
+sources.
+We report the center image crop mean average precision
+for VOC, and center image crop accuracy for all other
+tasks. We report the accuracy of the validation set of VOC,
+ImageNet and Places365, and on the test set of CUB and
+Scenes dataset. Since the test performance of the former
+three cannot be evaluated frequently, we only provide the
+performance on their test sets in one experiment. Due to the
+randomness within CNN training, we run our experiments
+three times, and report the mean performance.
+Our experiments investigate adding a single new task to
+the network or adding multiple tasks one-by-one. We also
+examine effect of dataset size and network design. In ablation studies, we examine alternative response-preserving
+losses, the utility of expanding the network structure, and
+fine-tuning with a lower learning rate as a method to preserve original task performance. Note that the results have
+multiple sources of variance, including random initialization and training, pre-determined termination (performance
+can fluctuate by training 1 or 2 additional epochs), etc.
+4.1
+
+Main experiments
+
+Single new task scenario. First, we compare the results
+of learning one new task among different task pairs and
+different methods. Table 1(a), 1(b) shows the performance of
+our method, and the relative performance of other methods
+compared to it using AlexNet. We also visualize the old-new
+performance comparison on two task pairs in Figure 7. We
+make the following observations:
+On the new task, our method consistently outperforms finetuning, LFL, fine-tuning FC, and feature extraction except for ImageNet→MNIST and Places365→CUB using
+fine-tuning. The gain over fine-tuning was unexpected
+and indicates that preserving outputs on the old task is
+an effective regularizer. (See Section 5 for a brief discussion). This finding motivates replacing fine-tuning with
+LwF as the standard approach for adapting a network
+to a new task.
+On the old task, our method performs better than fine-tuning
+but often underperforms feature extraction, fine-tuning FC,
+and sometimes LFL. By changing shared parameters θs ,
+fine-tuning significantly degrades performance on the
+task for which the original network was trained. By
+jointly adapting θs and θo to generate similar outputs to
+the original network on the old task, the performance
+loss is greatly reduced.
+Considering both tasks, Figure 7 shows that if λo is adjusted,
+LwF can perform better than LFL and fine-tuning FC on the
+new task for the same old task performance on the first task
+pair, and perform similarly to LFL on the second. Indeed, fine-tuning FC gives a performance between finetuning and feature extraction. LwF provides freedom of
+changing the shared representation compared to LFL,
+which may have boosted the new task performance.
+Our method performs similarly to joint training with
+AlexNet. Our method tends to slightly outperform joint
+training on the new task but underperform on the old
+task, which we attribute to a different distribution in
+
+7
+
+TABLE 1
+Performance for the single new task scenario. For all tables, the difference of methods’ performance with LwF (our method) is reported to facilitate
+comparison. Mean Average Precision is reported for VOC and accuracy for all others. On the new task, LwF outperforms baselines in most
+scenarios, and performs comparably with joint training, which uses old task training data we consider unavailable for the other methods. On the old
+task, our method greatly outperforms fine-tuning and achieves slightly worse performance than joint training. An exception is the ImageNet-MNIST
+task where LwF does not perform well on the old task.
+(a) Using AlexNet structure (validation performance for ImageNet/Places365/VOC)
+ImageNet→VOC
+old
+new
+
+ImageNet→CUB
+old
+new
+
+ImageNet→Scenes
+old
+new
+
+Places365→VOC
+old
+new
+
+Places365→CUB
+old
+new
+
+Places365→Scenes
+old
+new
+
+ImageNet→MNIST
+old
+new
+
+LwF (ours)
+
+56.2
+
+76.1
+
+54.7
+
+57.7
+
+55.9
+
+64.5
+
+50.6
+
+70.2
+
+47.9
+
+34.8
+
+50.9
+
+75.2
+
+49.8
+
+99.3
+
+Fine-tuning
+LFL
+Fine-tune FC
+Feat. Extraction
+
+-0.9
+0.0
+0.5
+0.8
+
+-0.3
+-0.4
+-0.7
+-0.5
+
+-3.8
+-1.9
+0.2
+2.3
+
+-0.7
+-2.6
+-3.9
+-5.2
+
+-2.0
+-0.3
+0.6
+1.2
+
+-0.8
+-0.9
+-2.1
+-3.3
+
+-2.2
+0.2
+0.5
+1.1
+
+0.1
+-0.7
+-1.3
+-1.4
+
+-4.6
+0.7
+1.8
+3.8
+
+1.0
+-1.7
+-4.9
+-12.3
+
+-2.1
+-0.2
+0.3
+0.8
+
+-1.7
+-0.5
+-1.1
+-1.7
+
+-2.8
+-2.9
+7.0
+7.3
+
+0.0
+-0.6
+-0.2
+-0.8
+
+Joint Training
+
+0.7
+
+-0.2
+
+0.6
+
+-1.1
+
+0.5
+
+-0.6
+
+0.7
+
+-0.0
+
+2.3
+
+1.5
+
+0.3
+
+-0.3
+
+7.2
+
+-0.0
+
+(b) Test set performance
+
+(c) Using VGGnet structure
+
+Places365→VOC
+old
+new
+
+ImageNet→CUB
+old
+new
+
+ImageNet→Scenes
+old
+new
+
+LwF (ours)
+
+50.6
+
+73.7
+
+LwF (ours)
+
+60.6
+
+72.5
+
+66.8
+
+74.9
+
+Fine-tuning
+Feat. Extraction
+
+-2.1
+1.3
+
+0.1
+-2.3
+
+Joint Training
+
+0.9
+
+-0.1
+
+Fine-tuning
+LFL
+Fine-tune FC
+Feat. Extraction
+
+-9.9
+0.3
+3.2
+8.2
+
+0.6
+-2.8
+-6.7
+-8.6
+
+-4.1
+-0.0
+1.4
+1.9
+
+-0.3
+-2.1
+-2.4
+-5.1
+
+Joint Training
+
+8.0
+
+2.5
+
+4.1
+
+1.5
+
+the two task datasets. Overall, the methods perform
+similarly, a positive result since our method does not
+require access to the old task training data and is faster
+to train. Note that sometimes both tasks’ performance
+degrade with λo too large or too small. We suspect that
+making it too large essentially increases the old task
+learning rate, potentially making it suboptimal, and
+making it too small lessens the regularization.
+Dissimilar new tasks degrade old task performance more.
+For example, CUB is very dissimilar task from
+Places365 [13], and adapting the network to CUB leads
+to a Places365 accuracy loss of 8.4% (3.8% + 4.6%) for
+fine-tuning, 3.8% for LwF, and 1.5% (3.8% − 2.3%)
+for joint training. In these cases, learning the new
+task causes considerable drift in the shared parameters,
+which cannot fully be accounted for by LwF because
+the distribution of CUB and Places365 images is very
+different. Even joint training leads to more accuracy loss
+on the old task because it cannot find a set of shared
+parameters that works well for both tasks. Our method
+does not outperform fine-tuning for Places365→CUB
+and, as expected, ImageNet→MNIST on the new task,
+since the hand-written characters provide poor indirect
+supervision for the old task. The old task accuracy
+drops substantially with fine-tuning and LwF, though
+more with fine-tuning.
+Similar observations hold for both VGG and AlexNet structures, except that joint training outperforms consistently for
+VGG, and LwF performs worse than before on the old task.
+(Table 1(c)) This indicates that these results are likely to
+hold for other network structures as well, though joint
+training may have a larger benefit on networks with
+more representational power. Among these results, LFL
+diverges using stochastic gradient descent, so we tuned
+
+down the learning rate (0.5×) and used λi = 0.2
+instead.
+Multiple new task scenario. Second, we compare different methods when we cumulatively add new tasks to the
+system, simulating a scenario in which new object or scene
+categories are gradually added to the prediction vocabulary.
+We experiment on gradually adding VOC task to AlexNet
+trained on Places365, and adding Scene task to AlexNet
+trained on ImageNet. These pairs have moderate difference
+between original task and new tasks. We split the new task
+classes into three parts according to their similarity – VOC
+into transport, animals and objects, and Scenes into large
+rooms, medium rooms and small rooms. (See supplemental
+material) The images in Scenes are split into these three
+subsets. Since VOC is a multilabel dataset, it is not possible
+to split the images into different categories, so the labels
+are split for each task and images are shared among all the
+tasks.
+Each time a new task is added, the responses of all other
+tasks Yo are re-computed, to emulate the situation where
+data for all original tasks are unavailable. Therefore, Yo for
+older tasks changes each time. For feature extractor and joint
+training, cumulative training does not apply, so we only
+report their performance on the final stage where all tasks
+are added. Figure 4 shows the results on both dataset pairs.
+Our findings are usually consistent with the single new task
+experiment: LwF outperforms fine-tuning, feature extraction,
+LFL, and fine-tuning FC for most newly added tasks. However,
+LwF performs similarly to joint training only on newly added
+tasks (except for Scenes part 1), and underperforms joint training
+on the old task after more tasks are added.
+Influence of dataset size. We inspect whether the size of the
+new task dataset affects our performance relative to other
+methods. We perform this experiment on adding CUB to
+
+8
+
+ImageNet
+
+60
+
+50
+
+45
+80
+
+75
+
+Scenes
+(part 2)
+
+VOC
+(part 2)
+
+75
+70
+75
+
+75
+70
+65
+
+70
+65
+75
+
+Scenes
+(part 3)
+
+65
+
+VOC
+(part 3)
+
+50
+
+85
+80
+
+fine-tuning
+joint training
+feat. extraction
+LwF (ours)
+LFL
+fine-tune FC
+
+55
+
+45
+
+Scenes
+(part 1)
+
+VOC
+(part 1)
+
+Places365
+
+55
+
+60
+55
+Places365
+
+VOC
+(part 1)
+
+VOC
+(part 2)
+
+70
+65
+ImageNet
+
+VOC
+(part 3)
+
+(a) Places365→VOC
+
+Scenes
+(part 1)
+
+Scenes
+(part 2)
+
+Scenes
+(part 3)
+
+(b) ImageNet→Scenes
+
+Fig. 4. Performance of each task when gradually adding new tasks to a pre-trained network. Different tasks are shown in different sub-graphs.
+The x-axis labels indicate the new task added to the network each time. Error bars shows ±2 standard deviations for 3 runs with different θn
+random initializations. Markers are jittered horizontally for visualization, but line plots are not jittered to facilitate comparison. For all tasks, our
+method degrades slower over time than fine-tuning and outperforms feature extraction in most scenarios. For Places2→VOC, our method performs
+comparably to joint training.
+
+0.6
+
+fine-tuning
+joint training
+feat. extraction
+LwF (ours)
+LFL
+fine-tune FC
+
+0.58
+
+0.5
+
+0.56
+
+0.4
+0.54
+0.3
+0.52
+
+0.2
+0.1
+
+0.5
+3%
+
+10%
+
+30%
+
+100%
+
+(a) CUB accuracy (new)
+
+3%
+
+10%
+
+30%
+
+100%
+
+(b) ImageNet accuracy (old)
+
+Fig. 5. Influence of subsampling new task training set on compared methods. The x-axis indicates diminishing training set size. Three runs of our
+experiments with different random θn initialization and dataset subsampling are shown. Scatter points are jittered horizontally for visualization, but
+line plots are not jittered to facilitate comparison. Differences between LwF and compared methods on both the old task and the new task decrease
+with less data, but the observations remain the same. LwF outperforms fine-tuning despite the change in training set size.
+
+ImageNet AlexNet. We subsample the CUB dataset to 30%,
+10% and 3% when training the network, and report the result on the entire validation set. Note that for joint training,
+since each dataset has a different size, the same number
+of images are subsampled to train both tasks (resampled
+each epoch), which means a smaller number of ImageNet
+images being used at one time. Our results are shown
+in Figure 5. Results show that the same observations hold.
+Our method outperforms fine-tuning on both tasks. Differences
+between methods tend to increase with more data used, although
+the correlation is not definitive.
+
+4.2
+
+Design choices and alternatives
+
+Choice of task-specific layers. It is possible to regard more
+layers as task-specific θo , θn (see Figure 6(a)) instead of
+regarding only the output nodes as task-specific. This may
+provide advantage for both tasks because later layers tend
+to be more task specific [13]. However, doing so requires
+more storage, as most parameters in AlexNet are in the first
+two fully connected layers. Table 2(a) shows the comparison
+on three task pairs. Our results do not indicate any advantage
+to having additional task-specific layers.
+Network expansion. We explore another way of modifying the network structure, which we refer to as “network
+
+
